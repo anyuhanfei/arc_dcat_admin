@@ -73,7 +73,7 @@ class FeedbackController extends \Illuminate\Routing\Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'page', type: 'integer', description: '页码，默认 1', example: 1),
-                        new OA\Property(property: 'per_page', type: 'integer', description: '每页条数，默认 10，最大 50', example: 10),
+                        new OA\Property(property: 'pagesize', type: 'integer', description: '每页条数，默认 10，最大 50', example: 10),
                     ]
                 )
             ),
@@ -116,7 +116,7 @@ class FeedbackController extends \Illuminate\Routing\Controller
     public function list(FeedbackListRequest $request): JsonResponse
     {
         $userId = auth('sanctum')->user()->id;
-        $paginator = $this->service->list($userId, $request->integer('page', 1), $request->integer('per_page', 10));
+        $paginator = $this->service->list($userId, $request->integer('page', 1), $request->integer('pagesize', 10));
 
         $data = [
             'total'       => $paginator->total(),
