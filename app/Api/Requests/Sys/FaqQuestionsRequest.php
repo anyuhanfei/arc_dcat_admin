@@ -22,7 +22,7 @@ class FaqQuestionsRequest extends FormRequest
         return [
             'category_id' => ['nullable', 'integer'],
             'page'        => ['nullable', 'integer'],
-            'per_page'    => ['nullable', 'integer', 'min:1', 'max:100'],
+            'pagesize'    => ['nullable', 'integer', 'min:1', 'max:100'],
         ];
     }
 }

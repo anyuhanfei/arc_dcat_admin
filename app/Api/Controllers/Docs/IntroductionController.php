@@ -77,7 +77,7 @@ class IntroductionController extends \Illuminate\Routing\Controller
                                             new OA\Property(property: 'request_params', type: 'object',
                                                 properties: [
                                                     new OA\Property(property: 'page', type: 'string', example: 'int，页码，默认 1'),
-                                                    new OA\Property(property: 'per_page', type: 'string', example: 'int，每页条数，默认 15'),
+                                                    new OA\Property(property: 'pagesize', type: 'string', example: 'int，每页条数，默认 15'),
                                                 ]
                                             ),
                                         ]
@@ -126,7 +126,7 @@ class IntroductionController extends \Illuminate\Routing\Controller
                 'fields' => [
                     'total'       => 'int，符合条件的总记录数',
                     'count'       => 'int，当前页返回的记录数',
-                    'perPage'     => 'int，每页条数（请求参数名为 per_page，默认 15）',
+                    'perPage'     => 'int，每页条数（请求参数名为 pagesize，默认 15）',
                     'currentPage'=> 'int，当前页码（请求参数名为 page，默认 1）',
                     'lastPage'    => 'int，最后一页页码；当 currentPage >= lastPage 表示已到最后一页',
                     'firstItem'   => 'int，当前页第一条记录在全量结果中的序号（从 1 开始）',
@@ -135,7 +135,7 @@ class IntroductionController extends \Illuminate\Routing\Controller
                 ],
                 'request_params' => [
                     'page'     => 'int，页码，默认 1',
-                    'per_page' => 'int，每页条数，默认 15',
+                    'pagesize' => 'int，每页条数，默认 15',
                 ],
             ],
         ];

@@ -21,7 +21,7 @@ class MessageListRequest extends FormRequest
     {
         return [
             'page'     => ['nullable', 'integer', 'min:1'],
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:50'],
+            'pagesize' => ['nullable', 'integer', 'min:1', 'max:50'],
             'type'     => ['nullable', 'integer', 'in:1,2'],
         ];
     }

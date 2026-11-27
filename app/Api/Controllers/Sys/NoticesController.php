@@ -27,7 +27,7 @@ class NoticesController extends \Illuminate\Routing\Controller
                 content: new OA\JsonContent(
                     properties: [
                         new OA\Property(property: 'page', type: 'integer', description: '页码，默认 1'),
-                        new OA\Property(property: 'per_page', type: 'integer', description: '每页条数，默认 15'),
+                        new OA\Property(property: 'pagesize', type: 'integer', description: '每页条数，默认 15'),
                     ]
                 )
             ),
@@ -67,7 +67,7 @@ class NoticesController extends \Illuminate\Routing\Controller
     ]
     public function index(NoticesIndexRequest $request): JsonResponse
     {
-        $paginator = $this->service->index($request->integer('per_page', 15));
+        $paginator = $this->service->index($request->integer('pagesize', 15));
 
         $data = [
             'total'       => $paginator->total(),

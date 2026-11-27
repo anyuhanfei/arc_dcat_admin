@@ -71,7 +71,7 @@ class MessageController extends \Illuminate\Routing\Controller
                     schema: new OA\Schema(
                         properties: [
                             new OA\Property(property: 'page', type: 'integer', description: '页码，默认 1', example: 1),
-                            new OA\Property(property: 'per_page', type: 'integer', description: '每页条数，默认 15，最大 50', example: 15),
+                            new OA\Property(property: 'pagesize', type: 'integer', description: '每页条数，默认 15，最大 50', example: 15),
                             new OA\Property(property: 'type', type: 'integer', description: '消息类型：1=系统消息，2=订单消息；不传则返回全部类型', example: 1),
                         ],
                         type: 'object'
@@ -124,7 +124,7 @@ class MessageController extends \Illuminate\Routing\Controller
         $paginator = $this->service->list(
             $userId,
             $request->integer('page', 1),
-            $request->integer('per_page', 15),
+            $request->integer('pagesize', 15),
             $request->has('type') ? $request->integer('type') : null
         );
 

@@ -21,7 +21,7 @@ class NoticesIndexRequest extends FormRequest
     {
         return [
             'page'     => ['nullable', 'integer'],
-            'per_page' => ['nullable', 'integer', 'min:1', 'max:100'],
+            'pagesize' => ['nullable', 'integer', 'min:1', 'max:100'],
         ];
     }
 }

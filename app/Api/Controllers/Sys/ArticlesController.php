@@ -64,7 +64,7 @@ class ArticlesController extends \Illuminate\Routing\Controller
                     properties: [
                         new OA\Property(property: 'category_id', type: 'integer', description: '分类ID（可选，不传则返回全部）'),
                         new OA\Property(property: 'page', type: 'integer', description: '页码，默认 1'),
-                        new OA\Property(property: 'per_page', type: 'integer', description: '每页条数，默认 15'),
+                        new OA\Property(property: 'pagesize', type: 'integer', description: '每页条数，默认 15'),
                     ]
                 )
             ),
@@ -109,7 +109,7 @@ class ArticlesController extends \Illuminate\Routing\Controller
     {
         $paginator = $this->service->index(
             $request->input('category_id'),
-            $request->integer('per_page', 15),
+            $request->integer('pagesize', 15),
         );
 
         $data = [
