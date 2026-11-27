@@ -8,7 +8,7 @@
 
 ## 一、技术栈
 
-PHP ^8.4 · Laravel ^13 · Dcat Admin 2.0 · MySQL。回复语言：**中文**。
+PHP ^8.3 · Laravel ^13 · Dcat Admin 2.0 · MySQL。回复语言：**中文**。
 
 ---
 
@@ -57,7 +57,7 @@ PHP ^8.4 · Laravel ^13 · Dcat Admin 2.0 · MySQL。回复语言：**中文**�
 
 | 需要 | 看 |
 | --- | --- |
-| 五层架构、目录结构、命名规则、PHP 8.4 约束、Model / API 规范、响应与分页格式、常见错误 | `.ai/开发速查表.md` |
+| 五层架构、目录结构、命名规则、PHP 8.3 约束、Model / API 规范、响应与分页格式、常见错误 | `.ai/开发速查表.md` |
 | 各角色代码模板（Controller/Service/Repository/Resource/Request、Grid/Form/Show、迁移/Seeder、三方封装） | `.ai/agents/agent-api.md`、`agent-admin.md`、`agent-database.md`、`agent-thirdparty.md`、`agent-default.md` |
 | 交付前检查、调试、交接、需求拆解 | `.ai/skills/` 下的 `verification-before-completion`、`systematic-debugging`、`handoff`、`writing-plans` |
 | 接口链路可视化调试（手机视图 + 请求日志 + 冒烟） | `.ai/skills/api-console` |

@@ -10,7 +10,7 @@
 
 | 组件 | 版本 |
 | --- | --- |
-| PHP | ^8.4 |
+| PHP | ^8.3 |
 | Laravel | ^13.8 |
 | Dcat-Admin | 2.0.x-dev (fork) |
 | 数据库 | MySQL / SQLite（默认 MySQL） |
@@ -35,7 +35,7 @@
 
 ## 环境要求
 
-- PHP >= 8.4
+- PHP >= 8.3
 - Composer
 - MySQL / MariaDB（或 SQLite）
 - 扩展：`PDO`、`mbstring`、`openssl`、`tokenizer`、`json`、`xml`、`gd`（或 `imagick`）
@@ -209,6 +209,72 @@ $router->resource('my-model', 'MyModelController');
 在模块对应的语言文件的 `labels` 中，添加菜单标题同名的 key，并设置对应语言的文本。（为了页面面包屑导航的文本翻译）
 
 在 `menu.php` 中，添加菜单标题同名的 key，并设置对应语言的文本。（为了左侧边栏导航的文本翻译）
+
+---
+
+## API 认证（登录凭证）
+
+API 统一使用 **Laravel Sanctum Personal Access Token**（Bearer Token），不走 Cookie / Session。
+
+### 1. 获取凭证
+
+调用登录接口，成功后返回 `data.token`（凭证）与 `data.user`：
+
+| 登录方式 | 接口 |
+| --- | --- |
+| 手机验证码 | `POST /api/login/phone/login` |
+| 账号密码 | `POST /api/login/password/login` |
+| 邮箱验证码 | `POST /api/login/email/login` |
+| 微信小程序 | `POST /api/login/wechat-mini/login` |
+| 微信公众号 | `POST /api/login/wechat-mp/login` |
+| 微信 App | `POST /api/login/wechat-app/login` |
+| Apple 登录 | `POST /api/login/apple/login` |
+| 易盾一键登录 | `POST /api/login/yidun/login` |
+
+响应示例：
+
+```json
+{
+  "code": 1,
+  "msg": "登录成功",
+  "data": {
+    "token": "hdqMLiu2toWplybBwyZ35eljfH30KezSClvyAn8i9c9b7313",
+    "user": { "id": 1, "account": "13900000002", "phone": "13900000002", "nickname": "用户0002" }
+  }
+}
+```
+
+`POST /api/login/password/register-by-phone`、`register-by-email` 是注册接口，只返回用户信息、**不返回 token**，注册成功后仍需调登录接口拿 token。
+
+### 2. 携带方式
+
+需要登录的接口（`auth:sanctum` 中间件保护）在请求头带 token：
+
+```http
+POST /api/user/info HTTP/1.1
+Authorization: Bearer hdqMLiu2toWplybBwyZ35eljfH30KezSClvyAn8i9c9b7313
+Accept: application/json
+```
+
+- header 固定写成 `Authorization: Bearer {data.token}`；
+- 值必须与 `data.token` **完全一致**：Sanctum 明文 token 本形是 `{id}|{hash}`，接口返回时已经去掉 `{id}|` 前缀，直接当 Bearer 值使用即可，**不要自行拼 id 前缀，也不要重复加 `Bearer`**；
+- 同时建议带 `Accept: application/json`，避免未登录时被当成网页请求处理。
+
+### 3. 有效期、失效与注销
+
+- `config/sanctum.php` 中 `'expiration' => null`：token **长期有效**，不会自动过期，也没有自动续期机制；
+- 每次登录都会签发一条独立 token（令牌名 `api`），多端登录各自持有、互不顶号；
+- `POST /api/user/logout`：删除**当前请求携带的这条** token，其他端的 token 不受影响；
+- `POST /api/user/cancel`：注销账号（软删除），该账号名下所有 token 立即失效；
+- 未带 token 或 token 失效时，HTTP 状态码仍为 200，返回 `code=0`、`error_flag="no_login"`，前端应清除本地 token 并跳转登录页。
+
+### 4. 前端保存建议
+
+- App / 小程序存放在本地安全存储（Keychain、小程序 Storage），随请求注入 header；
+- 不要拼进 URL 参数，也不要打印到日志或上报埋点，避免凭证泄露；
+- 收到 `error_flag="no_login"` 或用户主动退出时，立即清除本地 token。
+
+> 以上说明与 `GET /api/docs/introduction`（API 对接须知）返回的 `auth` 字段一致，可直接拉取该接口展示给对接方。
 
 ---
 
