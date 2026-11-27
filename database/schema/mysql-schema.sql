@@ -307,7 +307,7 @@ DROP TABLE IF EXISTS `sys_app_versions`;
 /*!50503 SET character_set_client = utf8mb4 */;
 CREATE TABLE `sys_app_versions` (
   `id` int unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
-  `app_key` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '端：android/ios/harmony（对应 config/business.php 的 app_version.platforms key）',
+  `app_key` varchar(20) COLLATE utf8mb4_unicode_ci NOT NULL COMMENT '端（对应 config/business.php 的 app_version.apps key，如 user/staff）',
   `version` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT '' COMMENT '版本号（文本），如 1.2.3',
   `version_code` int unsigned NOT NULL COMMENT '版本号（纯数字），用于版本比较，同端唯一',
   `description` longtext COLLATE utf8mb4_unicode_ci COMMENT '版本说明（富文本内容）',
@@ -647,7 +647,7 @@ INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `e
 INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (16,14,12,'notices',NULL,'sys/notices','',1,'2026-08-12 18:10:39','2026-09-08 00:02:20');
 INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (17,9,18,'user-wallet-records',NULL,'user/user-wallet-records','',1,'2026-08-12 23:01:44','2026-09-08 02:00:53');
 INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (18,14,13,'banners',NULL,'sys/banners','',1,'2026-08-13 01:45:24','2026-09-08 00:02:20');
-INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (19,14,14,'app-versions',NULL,'sys/app-versions','',1,'2026-08-25 03:36:59','2026-09-08 00:02:20');
+INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (19,14,14,'APP版本管理',NULL,'sys/app-versions','',1,'2026-08-25 03:36:59','2026-09-08 00:02:20');
 INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (20,14,8,'配置管理','feather icon-settings','sys/config-editor','',1,'2026-09-07 22:50:24','2026-09-08 00:02:20');
 INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (22,0,19,'意见反馈','feather icon-message-square','feedback','',1,'2026-09-08 00:01:54','2026-09-08 02:00:53');
 INSERT INTO `admin_menu` (`id`, `parent_id`, `order`, `title`, `icon`, `uri`, `extension`, `show`, `created_at`, `updated_at`) VALUES (23,9,17,'消息管理','feather icon-message-circle','messages','',1,'2026-09-08 01:41:24','2026-09-08 02:00:53');
