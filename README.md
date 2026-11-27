@@ -278,8 +278,6 @@ Accept: application/json
 
 ---
 
----
-
 ## Swagger API 文档
 
 1. 生成 JSON 文件：`php artisan l5-swagger:generate`
