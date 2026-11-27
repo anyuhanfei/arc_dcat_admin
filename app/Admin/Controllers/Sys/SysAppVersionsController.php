@@ -3,6 +3,7 @@
 namespace App\Admin\Controllers\Sys;
 
 use App\Admin\Repositories\Sys\SysAppVersions;
+use App\Models\Sys\SysAppVersions as SysAppVersionsModel;
 use Dcat\Admin\Form;
 use Dcat\Admin\Grid;
 use Dcat\Admin\Show;
@@ -27,6 +28,7 @@ class SysAppVersionsController extends AdminController
             $grid->column('id', admin_trans_field('id'))->sortable();
             $grid->column('app_key', admin_trans_field('app_key'))->display(fn ($v) => $self->appKeyName($v));
             $grid->column('version', admin_trans_field('version'));
+            $grid->column('version_code', admin_trans_field('version_code'))->sortable();
             $grid->column('force_update', admin_trans_field('force_update'))->using($this->enumMap('sys-app-versions.enums.force_update', [0 => '否', 1 => '是']))->label([0 => 'default', 1 => 'success']);
             $grid->column('is_show', admin_trans_field('is_show'))->using($this->enumMap('sys-app-versions.enums.is_show', [0 => '隐藏', 1 => '显示']))->label([0 => 'default', 1 => 'success']);
             $grid->column('updated_at', admin_trans_field('updated_at'))->sortable();
@@ -75,6 +77,31 @@ class SysAppVersionsController extends AdminController
     protected function form()
     {
         return Form::make(new SysAppVersions(), function (Form $form) {
+            // 保存前兜底 app_key，并校验「同端 + 版本号（数字）」唯一：
+            // 表上有联合唯一索引，重复时若直接落库会抛 SQL 异常（用户只看到 500），这里提前转成字段错误提示
+            $form->saving(function (Form $form) {
+                $appKey = (string) ($form->input('app_key') ?: array_key_first(config('business.app_version.apps', [])));
+                $form->input('app_key', $appKey);
+
+                $query = SysAppVersionsModel::query()
+                    ->where('app_key', $appKey)
+                    ->where('version_code', (int) $form->input('version_code'));
+
+                // 编辑时排除自身记录；新建时 Dcat 的 model() 是 Fluent（无主键），不能直接 getKey()
+                $model = $form->model();
+                if ($form->isEditing() && $model instanceof SysAppVersionsModel && $model->getKey()) {
+                    $query->where('id', '<>', $model->getKey());
+                }
+
+                if ($query->exists()) {
+                    // 直接返回 Dcat 表单 JSON 响应（422 + 字段错误），不抛异常：
+                    // 抛异常时 APP_DEBUG=true（本地）会被 Dcat 直接抛出、退化成 302，前端拿不到字段提示
+                    return \Dcat\Admin\Http\JsonResponse::make()->withValidation([
+                        'version_code' => '该端下已存在相同版本号（数字），请更换',
+                    ]);
+                }
+            });
+
             $form->display('id', admin_trans_field('id'));
 
             // 端（App）下拉；仅配置一个端时隐藏下拉并默认该唯一值

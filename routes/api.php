@@ -27,6 +27,10 @@ Route::post('sys/notices/latest', [\App\Api\Controllers\Sys\NoticesController::c
 // 系统配置相关（公开接口）
 Route::post('sys/configs', [\App\Api\Controllers\Sys\ConfigsController::class, 'index']);
 
+// App 版本相关（公开接口）
+Route::post('sys/app-versions/latest', [\App\Api\Controllers\Sys\AppVersionsController::class, 'latest']);
+Route::post('sys/app-versions/list', [\App\Api\Controllers\Sys\AppVersionsController::class, 'index']);
+
 // 对接须知（公开接口，空逻辑文档接口）
 Route::get('docs/introduction', [\App\Api\Controllers\Docs\IntroductionController::class, 'index']);
 

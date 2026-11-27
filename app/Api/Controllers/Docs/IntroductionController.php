@@ -46,9 +46,13 @@ class IntroductionController extends \Illuminate\Routing\Controller
                                         properties: [
                                             new OA\Property(property: 'type', type: 'string', example: 'Bearer Token（Laravel Sanctum）'),
                                             new OA\Property(property: 'header', type: 'string', example: 'Authorization: Bearer {token}'),
-                                            new OA\Property(property: 'how_to_get', type: 'string', example: '通过登录接口获取 token'),
-                                            new OA\Property(property: 'no_login_behavior', type: 'string', example: 'error_flag="no_login" 时跳转登录页'),
-                                            new OA\Property(property: 'request_example', type: 'string', example: 'Headers: { "Authorization": "Bearer 12|xxx" }'),
+                                            new OA\Property(property: 'how_to_get', type: 'string', example: '调用登录接口取 data.token（手机验证码 /api/login/phone/login、密码 /api/login/password/login、邮箱验证码 /api/login/email/login、微信小程序 /api/login/wechat-mini/login、微信公众号 /api/login/wechat-mp/login、微信 App /api/login/wechat-app/login、Apple /api/login/apple/login、易盾 /api/login/yidun/login）；注册接口不返回 token'),
+                                            new OA\Property(property: 'token_format', type: 'string', example: 'Sanctum 明文 token 本形为 {id}|{hash}，接口返回的 data.token 已去掉 {id}| 前缀，直接作为 Bearer 值使用；不要自行拼接 id 前缀，也不要重复加 Bearer'),
+                                            new OA\Property(property: 'expiration', type: 'string', example: '长期有效（config/sanctum.php 中 expiration=null，无自动过期与续期）；每次登录签发独立 token（令牌名 api），多端登录互不顶号'),
+                                            new OA\Property(property: 'logout', type: 'string', example: 'POST /api/user/logout 删除当前请求携带的这条 token（其他端不受影响）；POST /api/user/cancel 注销账号后该账号全部 token 立即失效'),
+                                            new OA\Property(property: 'storage_tips', type: 'string', example: 'token 存客户端本地安全存储（App Keychain / 小程序 Storage），随请求注入 header；不要放进 URL 参数、日志或埋点'),
+                                            new OA\Property(property: 'no_login_behavior', type: 'string', example: '当响应 error_flag="no_login" 时，表示未登录或 token 已过期/失效，前端应清除本地 token 并跳转登录页；此时 code=0'),
+                                            new OA\Property(property: 'request_example', type: 'string', example: 'Headers: { "Authorization": "Bearer {data.token 原样}", "Accept": "application/json" }'),
                                         ]
                                     ),
                                     new OA\Property(property: 'error_flags', type: 'object',
@@ -111,9 +115,13 @@ class IntroductionController extends \Illuminate\Routing\Controller
             'auth' => [
                 'type'       => 'Bearer Token（Laravel Sanctum）',
                 'header'     => 'Authorization: Bearer {token}',
-                'how_to_get' => '通过手机号验证码登录（POST /api/login/phone/login）、密码登录（POST /api/login/password/login）、微信小程序/公众号/App 授权登录、Apple 登录等接口获取 token',
-                'no_login_behavior' => '当响应 error_flag="no_login" 时，表示未登录或 token 已过期/失效，前端应清除本地 token 并跳转登录页；此时 code=0',
-                'request_example' => 'Headers: { "Authorization": "Bearer 12|xxxxxxxxxxxx", "Accept": "application/json" }',
+                'how_to_get' => '调用登录接口成功后取 data.token。手机验证码 POST /api/login/phone/login；账号密码 POST /api/login/password/login；邮箱验证码 POST /api/login/email/login；微信小程序 POST /api/login/wechat-mini/login；微信公众号 POST /api/login/wechat-mp/login；微信 App POST /api/login/wechat-app/login；Apple POST /api/login/apple/login；易盾一键 POST /api/login/yidun/login。注意 /api/login/password/register-by-phone 与 register-by-email 是注册接口，只返回用户信息、不返回 token，注册后需再调登录接口',
+                'token_format' => 'Sanctum 明文 token 本形为 "{id}|{hash}"，接口返回的 data.token 已去掉 "{id}|" 前缀，直接作为 Bearer 值使用即可；不要自行拼接 id 前缀，也不要重复加 "Bearer"',
+                'expiration' => '长期有效：config/sanctum.php 中 expiration=null，不会自动过期，也没有自动续期机制；每次登录签发一条独立 token（令牌名 api），多端登录各自持有、互不顶号',
+                'logout'     => 'POST /api/user/logout 删除当前请求携带的这条 token，其他端的 token 不受影响；POST /api/user/cancel 注销账号（软删除）后，该账号名下所有 token 立即失效',
+                'storage_tips' => 'token 存客户端本地安全存储（App Keychain / 小程序 Storage），随请求注入 header；不要拼进 URL 参数，也不要打印到日志或上报埋点，避免凭证泄露',
+                'no_login_behavior' => '当响应 error_flag="no_login" 时，表示未登录或 token 已过期/失效，前端应清除本地 token 并跳转登录页；此时 code=0，HTTP 状态码仍为 200',
+                'request_example' => 'Headers: { "Authorization": "Bearer {data.token 原样}", "Accept": "application/json" }',
             ],
             'error_flags' => [
                 'no_login'       => '未登录或登录已过期（常量 NO_LOGIN）',
