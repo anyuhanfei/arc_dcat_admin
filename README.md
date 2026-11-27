@@ -26,7 +26,7 @@
 - **自定义 Fork 维护** — 基于 [anyuhanfei/dcat_admin](https://github.com/anyuhanfei/dcat_admin) 持续跟进修复与改进
 - **多语言就绪** — 已配置 zh_CN / en / zh_TW 多语言支持，模块语言文件自动生成
 - **API 五层架构** — Controller / Service / Repository / Resource / Request 分层，统一 POST JSON 参数 + `success()` 响应格式
-- **AI 协作规则体系** — 根目录 `AGENTS.md` 定义编码规范与协作流程，`.ai/` 目录管理技能与编码角色，支持多 AI 工具（Cursor / Claude Code / Reasonix 等）
+- **AI 协作规则体系** — 根目录 `AGENTS.md` 定义规则与派发阈值，`.ai/` 目录存放编码细节、模板与技能，支持多 AI 工具（Cursor / Claude Code / Reasonix 等）
 - **认证控制器占位** — 继承 `AuthController` 的空类，方便后续扩展登录/登出逻辑
 - **Laravel 13 最新骨架** — 使用最新的 Laravel 目录结构与配置规范
 - **开发脚本** — 一条命令同时启动 HTTP 服务、队列监听、日志与 Vite 热更新
@@ -158,14 +158,9 @@ php artisan admin:install
 
 ## AI 协作开发
 
-本项目内置完整的 AI 协作规则体系，支持 Cursor、Claude Code、Reasonix、OpenAI Codex 等多种 AI 工具：
+规则本体是根目录 `AGENTS.md`（规则 0–5、派发阈值、项目硬约束）；编码细节在 `.ai/开发速查表.md`，角色模板在 `.ai/agents/`，流程技能在 `.ai/skills/`。
 
-- **`AGENTS.md`** — 跨工具通用规则入口（编码规范、目录结构、命名规则、PHP 8.4/Laravel 13 约束、协作流程）
-- **`.ai/skills/`** — 项目技能（编码索引、需求追问、子 Agent 编排、调试、验证等 8 个技能）
-- **`.ai/agents/`** — 编码角色规范（API / Admin / Database / 三方对接 / 兜底，含代码模板）
-- **`sync_ai_config.sh`** — 同步脚本，将 `.ai/` 权威源映射到各工具发现路径（`.claude/`、`.github/`、`.agents/`、`.reasonix/`）
-
-新增技能或角色后，运行 `./sync_ai_config.sh` 同步到工具链接层。
+支持 Cursor、Claude Code、Reasonix、OpenAI Codex、Copilot、Gemini CLI 等工具；`./sync_ai_config.sh` 把 `.ai/` 权威源映射到各工具发现路径（`.claude/`、`.github/`、`.agents/`、`.reasonix/`），新增技能或角色后重跑一次即可。
 
 ---
 
@@ -181,7 +176,7 @@ $router->resource('my-model', 'MyModelController');
 
 ### 添加新 API 接口
 
-按 API 五层架构创建文件（详见 `AGENTS.md` 第五章与 `.ai/agents/agent-api.md`）：
+按 API 五层架构创建文件（详见 `.ai/开发速查表.md` 与 `.ai/agents/agent-api.md`）：
 
 1. `app/Api/Requests/{模块}/{方法名}Request.php` — 参数验证
 2. `app/Api/Repositories/{模块}/{功能}Repository.php` — 数据查询
