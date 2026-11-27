@@ -14,18 +14,37 @@ use Illuminate\Support\Facades\Cache;
  */
 class Sms
 {
-    public function __construct(protected SmsBao|AliyunSms $driver) {}
+    /**
+     * 短信驱动实例（懒加载）
+     *
+     * 只有真正发短信（sendCode / sendTemplate）时才实例化并校验三方配置；
+     * verifyCode / destroyCode 只读写缓存，不依赖短信商配置，未配置短信时依然可用（含开发环境万能验证码）。
+     */
+    public function __construct(protected SmsBao|AliyunSms|null $driver = null) {}
 
     public static function make(): static
     {
-        $driver = config('services.sms.default');
+        // 构造时不实例化驱动，避免"没配短信商"就把验证码校验一起废掉
+        return new static();
+    }
 
-        if ($driver === 'aliyun') {
-            return new static(AliyunSms::make());
+    /**
+     * 懒加载短信驱动：首次真正发短信时才校验 services.sms 配置
+     */
+    protected function driver(): SmsBao|AliyunSms
+    {
+        if ($this->driver !== null) {
+            return $this->driver;
         }
 
-        if ($driver === 'smsbao') {
-            return new static(SmsBao::make());
+        $name = config('services.sms.default');
+
+        if ($name === 'aliyun') {
+            return $this->driver = AliyunSms::make();
+        }
+
+        if ($name === 'smsbao') {
+            return $this->driver = SmsBao::make();
         }
 
         throwBusinessException('短信服务未配置');
@@ -42,7 +61,7 @@ class Sms
     {
         $code = (string) mt_rand(100000, 999999);
         Cache::put('sms_code:' . $phone, $code, 300);
-        $this->driver->sendCode($phone, $code);
+        $this->driver()->sendCode($phone, $code);
 
         return ['success' => true, 'data' => ['code' => $code]];
     }
@@ -86,6 +105,6 @@ class Sms
      */
     public function sendTemplate(string $phone, string $template, array $params = []): array
     {
-        return $this->driver->sendTemplate($phone, $template, $params);
+        return $this->driver()->sendTemplate($phone, $template, $params);
     }
 }
