@@ -1,0 +1,3006 @@
+{
+  "name": "通用模板 App",
+  "upload": {
+    "path": "/api/sys/upload",
+    "fileKey": "file",
+    "resultPath": "data.path",
+    "resultUrl": "data.url"
+  },
+  "apiDocs": "/docs?api-docs.json",
+  "tour": [
+    {
+      "label": "打开首页",
+      "goto": "home",
+      "wait": 800
+    },
+    {
+      "label": "点击「公告」快捷入口",
+      "click": "[data-test=\"entry-notices\"]",
+      "wait": 900
+    },
+    {
+      "label": "回到首页",
+      "goto": "home",
+      "wait": 700
+    },
+    {
+      "label": "点击「常见问题」快捷入口",
+      "click": "[data-test=\"entry-faqCategories\"]",
+      "wait": 900
+    },
+    {
+      "label": "选择第一个问题分类",
+      "click": "[data-test^=\"item-\"]",
+      "wait": 800
+    },
+    {
+      "label": "点开第一个问题",
+      "click": "[data-test^=\"item-\"]",
+      "wait": 1100
+    },
+    {
+      "label": "回到首页",
+      "goto": "home",
+      "wait": 700
+    },
+    {
+      "label": "切换到「服务」",
+      "click": "[data-test=\"tab-services\"]",
+      "wait": 800
+    },
+    {
+      "label": "查看协议列表",
+      "click": "[data-test=\"link-agreements\"]",
+      "wait": 900
+    },
+    {
+      "label": "打开隐私政策",
+      "click": "[data-test=\"item-1\"]",
+      "wait": 1100
+    },
+    {
+      "label": "回到服务",
+      "goto": "services",
+      "wait": 700
+    },
+    {
+      "label": "打开「消息」",
+      "click": "[data-test=\"tab-messagesList\"]",
+      "wait": 900
+    },
+    {
+      "label": "打开「我的」",
+      "click": "[data-test=\"tab-userInfo\"]",
+      "wait": 900
+    }
+  ],
+  "cleanup": [
+    {
+      "screen": "feedbackNew",
+      "table": "user_feedbacks"
+    },
+    {
+      "screen": "cancel",
+      "api": {
+        "path": "/api/user/cancel",
+        "body": {}
+      }
+    }
+  ],
+  "screens": [
+    {
+      "id": "home",
+      "type": "home",
+      "title": "首页",
+      "tab": true,
+      "tabTitle": "首页",
+      "icon": "home",
+      "bare": true,
+      "hero": {
+        "eyebrow": "GENERAL TEMPLATE",
+        "title": "通用模板",
+        "subtitle": "内容 · 消息 · 服务 · 我的，一套接口全打通"
+      },
+      "search": {
+        "placeholder": "搜索文章、公告、问题",
+        "goto": "articles"
+      },
+      "entries": [
+        {
+          "label": "公告",
+          "desc": "平台动态",
+          "icon": "bell",
+          "color": "#FF8A3D",
+          "goto": "notices"
+        },
+        {
+          "label": "常见问题",
+          "desc": "自助解答",
+          "icon": "help",
+          "color": "#3D8BFF",
+          "goto": "faqCategories"
+        },
+        {
+          "label": "用户协议",
+          "desc": "条款与隐私",
+          "icon": "doc",
+          "color": "#8A6BFF",
+          "goto": "agreements"
+        },
+        {
+          "label": "意见反馈",
+          "desc": "问题与建议",
+          "icon": "edit",
+          "color": "#18B88A",
+          "goto": "feedbackList"
+        }
+      ],
+      "blocks": [
+        {
+          "id": "banner",
+          "type": "banner",
+          "api": {
+            "path": "/api/sys/banners/list",
+            "body": {
+              "position": "home"
+            }
+          },
+          "itemsPath": "data",
+          "item": {
+            "id": "id",
+            "title": "position_name",
+            "image": "image",
+            "meta": "link_type_name"
+          },
+          "onTap": {
+            "goto": "articles"
+          }
+        },
+        {
+          "id": "notice",
+          "type": "notice",
+          "title": "最新公告",
+          "more": {
+            "label": "全部",
+            "goto": "notices"
+          },
+          "api": {
+            "path": "/api/sys/notices/latest",
+            "body": {}
+          },
+          "single": true,
+          "item": {
+            "id": "id",
+            "title": "title",
+            "meta": "published_at"
+          },
+          "onTap": {
+            "goto": "noticeDetail",
+            "param": "id"
+          }
+        },
+        {
+          "id": "articles",
+          "type": "articles",
+          "title": "精选资讯",
+          "more": {
+            "label": "更多",
+            "goto": "articles"
+          },
+          "api": {
+            "path": "/api/sys/articles/list",
+            "body": {
+              "page": 1,
+              "pagesize": 3
+            }
+          },
+          "itemsPath": "data.datas",
+          "item": {
+            "id": "id",
+            "title": "title",
+            "subtitle": "category_name",
+            "image": "image",
+            "meta": "published_at"
+          },
+          "onTap": {
+            "goto": "detail",
+            "param": "id"
+          }
+        },
+        {
+          "id": "faq",
+          "type": "faqChips",
+          "title": "常见问题",
+          "more": {
+            "label": "全部",
+            "goto": "faqCategories"
+          },
+          "api": {
+            "path": "/api/sys/faq/questions",
+            "body": {
+              "page": 1,
+              "pagesize": 5
+            }
+          },
+          "itemsPath": "data.datas",
+          "item": {
+            "id": "id",
+            "title": "question"
+          },
+          "onTap": {
+            "goto": "faqAnswer",
+            "mode": "local"
+          }
+        }
+      ]
+    },
+    {
+      "id": "messagesList",
+      "type": "list",
+      "title": "消息",
+      "api": {
+        "path": "/api/messages",
+        "body": {
+          "page": "{{page}}",
+          "pagesize": "{{pagesize}}",
+          "type": "{{type}}"
+        }
+      },
+      "state": {
+        "page": 1,
+        "pagesize": 10,
+        "type": ""
+      },
+      "filters": [
+        {
+          "key": "type",
+          "label": "类型",
+          "type": "select",
+          "options": [
+            {
+              "value": "",
+              "label": "全部"
+            },
+            {
+              "value": "1",
+              "label": "系统"
+            },
+            {
+              "value": "2",
+              "label": "订单"
+            }
+          ],
+          "default": ""
+        }
+      ],
+      "itemsPath": "data.datas",
+      "item": {
+        "id": "id",
+        "title": "title",
+        "subtitle": "type_label",
+        "meta": "created_at"
+      },
+      "pagination": {
+        "total": "data.total",
+        "lastPage": "data.lastPage"
+      },
+      "onTap": {
+        "goto": "messageDetail",
+        "param": "id"
+      },
+      "variant": "message",
+      "loginRequired": true,
+      "tab": true,
+      "tabTitle": "消息",
+      "icon": "chat"
+    },
+    {
+      "id": "services",
+      "type": "links",
+      "title": "服务",
+      "tab": true,
+      "tabTitle": "服务",
+      "icon": "grid",
+      "items": [
+        {
+          "header": "内容与帮助"
+        },
+        {
+          "label": "常见问题",
+          "desc": "按分类查看问题与答案",
+          "icon": "help",
+          "goto": "faqCategories"
+        },
+        {
+          "label": "公告通知",
+          "desc": "平台公告与更新",
+          "icon": "bell",
+          "goto": "notices"
+        },
+        {
+          "label": "协议与隐私",
+          "desc": "用户协议、隐私政策",
+          "icon": "doc",
+          "goto": "agreements"
+        },
+        {
+          "header": "账号服务"
+        },
+        {
+          "label": "意见反馈",
+          "desc": "提交问题、查看处理进度",
+          "icon": "edit",
+          "goto": "feedbackList"
+        },
+        {
+          "label": "账号安全",
+          "desc": "密码、手机号、邮箱",
+          "icon": "shield",
+          "goto": "security"
+        },
+        {
+          "header": "关于"
+        },
+        {
+          "label": "接口文档",
+          "desc": "通用接口的返回与鉴权说明",
+          "icon": "code",
+          "goto": "docs"
+        },
+        {
+          "label": "系统配置",
+          "desc": "读取后端配置项",
+          "icon": "settings",
+          "goto": "configs"
+        },
+        {
+          "label": "开发者工具",
+          "desc": "全部接口调试与测试数据清理",
+          "icon": "terminal",
+          "goto": "devtools"
+        }
+      ],
+      "footer": "通用模板 · v1.0.0"
+    },
+    {
+      "id": "userInfo",
+      "type": "profile",
+      "title": "我的",
+      "api": {
+        "path": "/api/user/info",
+        "body": {}
+      },
+      "bare": true,
+      "tab": true,
+      "tabTitle": "我的",
+      "icon": "user",
+      "menu": [
+        {
+          "header": "我的服务",
+          "items": [
+            {
+              "label": "我的反馈",
+              "desc": "查看提交记录与处理进度",
+              "icon": "edit",
+              "goto": "feedbackList"
+            },
+            {
+              "label": "消息通知",
+              "desc": "系统消息与业务通知",
+              "icon": "chat",
+              "goto": "messagesList"
+            },
+            {
+              "label": "账号安全",
+              "desc": "密码、手机号、邮箱与会话",
+              "icon": "shield",
+              "goto": "security"
+            }
+          ]
+        },
+        {
+          "header": "设置与关于",
+          "items": [
+            {
+              "label": "编辑资料",
+              "desc": "昵称、头像、签名、性别、生日",
+              "icon": "user",
+              "goto": "userEdit"
+            },
+            {
+              "label": "用户协议与隐私",
+              "desc": "协议列表与全文",
+              "icon": "doc",
+              "goto": "agreements"
+            },
+            {
+              "label": "接口文档",
+              "desc": "返回格式、鉴权、错误码说明",
+              "icon": "code",
+              "goto": "docs"
+            },
+            {
+              "label": "系统配置",
+              "desc": "读取后端配置项",
+              "icon": "settings",
+              "goto": "configs"
+            }
+          ]
+        },
+        {
+          "header": "开发者工具",
+          "items": [
+            {
+              "label": "全部接口调试",
+              "desc": "按模块查看并调用所有接口",
+              "icon": "code",
+              "goto": "devtools"
+            }
+          ]
+        },
+        {
+          "header": "会话",
+          "loginOnly": true,
+          "items": [
+            {
+              "label": "退出登录",
+              "desc": "清除当前登录态",
+              "icon": "logout",
+              "goto": "logout"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devtools",
+      "type": "links",
+      "title": "全部接口",
+      "items": [
+        {
+          "header": "文章"
+        },
+        {
+          "label": "分类",
+          "desc": "/api/sys/articles/categories",
+          "goto": "categories",
+          "icon": "code"
+        },
+        {
+          "label": "资讯",
+          "desc": "/api/sys/articles/list",
+          "goto": "articles",
+          "icon": "code"
+        },
+        {
+          "label": "文章详情",
+          "desc": "/api/sys/articles/detail",
+          "goto": "detail",
+          "icon": "code"
+        },
+        {
+          "header": "公告"
+        },
+        {
+          "label": "公告",
+          "desc": "/api/sys/notices/list",
+          "goto": "notices",
+          "icon": "code"
+        },
+        {
+          "label": "公告详情",
+          "desc": "/api/sys/notices/detail",
+          "goto": "noticeDetail",
+          "icon": "code"
+        },
+        {
+          "label": "最新公告",
+          "desc": "/api/sys/notices/latest",
+          "goto": "noticeLatest",
+          "icon": "code"
+        },
+        {
+          "header": "常见问题"
+        },
+        {
+          "label": "问题分类",
+          "desc": "/api/sys/faq/categories",
+          "goto": "faqCategories",
+          "icon": "code"
+        },
+        {
+          "label": "问题列表",
+          "desc": "/api/sys/faq/questions",
+          "goto": "faqQuestions",
+          "icon": "code"
+        },
+        {
+          "label": "答案",
+          "desc": "本地页面，不发请求",
+          "goto": "faqAnswer",
+          "icon": "code"
+        },
+        {
+          "header": "协议 / 配置"
+        },
+        {
+          "label": "协议与政策",
+          "desc": "/api/sys/agreements/list",
+          "goto": "agreements",
+          "icon": "code"
+        },
+        {
+          "label": "协议详情",
+          "desc": "/api/sys/agreements/detail",
+          "goto": "agreementDetail",
+          "icon": "code"
+        },
+        {
+          "label": "轮播图",
+          "desc": "/api/sys/banners/list",
+          "goto": "banners",
+          "icon": "code"
+        },
+        {
+          "label": "系统配置",
+          "desc": "/api/sys/configs",
+          "goto": "configs",
+          "icon": "code"
+        },
+        {
+          "header": "账号"
+        },
+        {
+          "label": "登录",
+          "desc": "/api/login/password/login",
+          "goto": "login",
+          "icon": "code"
+        },
+        {
+          "label": "我的",
+          "desc": "/api/user/info",
+          "goto": "userInfo",
+          "icon": "code"
+        },
+        {
+          "label": "修改资料",
+          "desc": "/api/user/update",
+          "goto": "userEdit",
+          "icon": "code"
+        },
+        {
+          "label": "我的反馈",
+          "desc": "/api/feedback/list",
+          "goto": "feedbackList",
+          "icon": "code"
+        },
+        {
+          "label": "提交反馈",
+          "desc": "/api/feedback/submit",
+          "goto": "feedbackNew",
+          "icon": "code"
+        },
+        {
+          "label": "反馈详情",
+          "desc": "/api/feedback/detail",
+          "goto": "feedbackDetail",
+          "icon": "code"
+        },
+        {
+          "label": "消息",
+          "desc": "/api/messages",
+          "goto": "messagesList",
+          "icon": "code"
+        },
+        {
+          "label": "消息详情",
+          "desc": "/api/messages/{{id}}",
+          "goto": "messageDetail",
+          "icon": "code"
+        },
+        {
+          "label": "工具",
+          "desc": "本地页面，不发请求",
+          "goto": "tools",
+          "icon": "code"
+        },
+        {
+          "label": "未读统计",
+          "desc": "/api/messages/unread-count",
+          "goto": "unreadCount",
+          "icon": "code"
+        },
+        {
+          "label": "全部已读",
+          "desc": "/api/messages/read-all",
+          "goto": "readAll",
+          "icon": "code"
+        },
+        {
+          "label": "账号安全",
+          "desc": "本地页面，不发请求",
+          "goto": "security",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 旧密码一步",
+          "desc": "/api/user/password/old/update",
+          "goto": "passwordOldUpdate",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 验证旧密码",
+          "desc": "/api/user/password/old/verify",
+          "goto": "passwordOldVerify",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 提交新密码",
+          "desc": "/api/user/password/old/change",
+          "goto": "passwordOldChange",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 手机一步",
+          "desc": "/api/user/password/phone/update",
+          "goto": "passwordPhoneUpdate",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 验证手机",
+          "desc": "/api/user/password/phone/verify",
+          "goto": "passwordPhoneVerify",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 手机验证后",
+          "desc": "/api/user/password/phone/change",
+          "goto": "passwordPhoneChange",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 邮箱一步",
+          "desc": "/api/user/password/email/update",
+          "goto": "passwordEmailUpdate",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 验证邮箱",
+          "desc": "/api/user/password/email/verify",
+          "goto": "passwordEmailVerify",
+          "icon": "code"
+        },
+        {
+          "label": "改密码 · 邮箱验证后",
+          "desc": "/api/user/password/email/change",
+          "goto": "passwordEmailChange",
+          "icon": "code"
+        },
+        {
+          "label": "换手机 · 一步",
+          "desc": "/api/user/phone/update",
+          "goto": "phoneUpdate",
+          "icon": "code"
+        },
+        {
+          "label": "换手机 · 验证旧手机",
+          "desc": "/api/user/phone/verify-old",
+          "goto": "phoneVerifyOld",
+          "icon": "code"
+        },
+        {
+          "label": "换手机 · 验证新手机",
+          "desc": "/api/user/phone/change",
+          "goto": "phoneChange",
+          "icon": "code"
+        },
+        {
+          "label": "直接绑新手机",
+          "desc": "/api/user/phone/update-new",
+          "goto": "phoneUpdateNew",
+          "icon": "code"
+        },
+        {
+          "label": "换邮箱 · 一步",
+          "desc": "/api/user/email/update",
+          "goto": "emailUpdate",
+          "icon": "code"
+        },
+        {
+          "label": "换邮箱 · 验证旧邮箱",
+          "desc": "/api/user/email/verify-old",
+          "goto": "emailVerifyOld",
+          "icon": "code"
+        },
+        {
+          "label": "换邮箱 · 验证新邮箱",
+          "desc": "/api/user/email/change",
+          "goto": "emailChange",
+          "icon": "code"
+        },
+        {
+          "label": "直接绑新邮箱",
+          "desc": "/api/user/email/update-new",
+          "goto": "emailUpdateNew",
+          "icon": "code"
+        },
+        {
+          "label": "退出登录",
+          "desc": "/api/user/logout",
+          "goto": "logout",
+          "icon": "code"
+        },
+        {
+          "label": "注销账号",
+          "desc": "/api/user/cancel",
+          "goto": "cancel",
+          "icon": "code"
+        },
+        {
+          "label": "文件上传",
+          "desc": "/api/sys/upload",
+          "goto": "upload",
+          "icon": "code"
+        },
+        {
+          "label": "对接须知",
+          "desc": "/api/docs/introduction",
+          "goto": "docs",
+          "icon": "code"
+        },
+        {
+          "header": "登录方式"
+        },
+        {
+          "label": "登录与注册",
+          "desc": "本地页面，不发请求",
+          "goto": "authMenu",
+          "icon": "code"
+        },
+        {
+          "label": "手机号注册",
+          "desc": "/api/login/password/register-by-phone",
+          "goto": "registerPhone",
+          "icon": "code"
+        },
+        {
+          "label": "邮箱注册",
+          "desc": "/api/login/password/register-by-email",
+          "goto": "registerEmail",
+          "icon": "code"
+        },
+        {
+          "label": "手机验证码登录",
+          "desc": "/api/login/phone/login",
+          "goto": "phoneLogin",
+          "icon": "code"
+        },
+        {
+          "label": "邮箱验证码登录",
+          "desc": "/api/login/email/login",
+          "goto": "emailLogin",
+          "icon": "code"
+        },
+        {
+          "label": "发送短信验证码",
+          "desc": "/api/sms/send",
+          "goto": "smsSend",
+          "icon": "code"
+        },
+        {
+          "label": "发送邮箱验证码",
+          "desc": "/api/email/send",
+          "goto": "emailSend",
+          "icon": "code"
+        },
+        {
+          "label": "手机找回密码",
+          "desc": "/api/login/forgot-password/phone",
+          "goto": "forgotPhone",
+          "icon": "code"
+        },
+        {
+          "label": "邮箱找回密码",
+          "desc": "/api/login/forgot-password/email",
+          "goto": "forgotEmail",
+          "icon": "code"
+        },
+        {
+          "label": "微信小程序登录",
+          "desc": "/api/login/wechat-mini/login",
+          "goto": "wechatMini",
+          "icon": "code"
+        },
+        {
+          "label": "微信公众号登录",
+          "desc": "/api/login/wechat-mp/login",
+          "goto": "wechatMp",
+          "icon": "code"
+        },
+        {
+          "label": "微信 App 登录",
+          "desc": "/api/login/wechat-app/login",
+          "goto": "wechatApp",
+          "icon": "code"
+        },
+        {
+          "label": "Apple 登录",
+          "desc": "/api/login/apple/login",
+          "goto": "appleLogin",
+          "icon": "code"
+        },
+        {
+          "label": "易盾一键登录",
+          "desc": "/api/login/yidun/login",
+          "goto": "yidunLogin",
+          "icon": "code"
+        },
+        {
+          "label": "小程序绑定手机",
+          "desc": "/api/login/wechat-mini/bind-phone",
+          "goto": "bindMini",
+          "icon": "code"
+        },
+        {
+          "label": "公众号绑定手机",
+          "desc": "/api/login/wechat-mp/bind-phone",
+          "goto": "bindMp",
+          "icon": "code"
+        },
+        {
+          "label": "App 绑定手机",
+          "desc": "/api/login/wechat-app/bind-phone",
+          "goto": "bindApp",
+          "icon": "code"
+        },
+        {
+          "label": "Apple 绑定手机",
+          "desc": "/api/login/apple/bind-phone",
+          "goto": "bindApple",
+          "icon": "code"
+        }
+      ],
+      "note": "这里保留每个接口的独立调试页；正常 App 流程请从四个 Tab 进入。"
+    },
+    {
+      "id": "categories",
+      "type": "list",
+      "title": "分类",
+      "api": {
+        "path": "/api/sys/articles/categories",
+        "body": {}
+      },
+      "itemsPath": "data",
+      "item": {
+        "id": "id",
+        "title": "name",
+        "image": "image"
+      },
+      "onTap": {
+        "goto": "articles",
+        "param": "category_id"
+      }
+    },
+    {
+      "id": "articles",
+      "type": "list",
+      "title": "资讯",
+      "api": {
+        "path": "/api/sys/articles/list",
+        "body": {
+          "page": "{{page}}",
+          "pagesize": "{{pagesize}}",
+          "category_id": "{{category_id}}"
+        }
+      },
+      "state": {
+        "page": 1,
+        "pagesize": 10
+      },
+      "filters": [
+        {
+          "key": "pagesize",
+          "label": "每页",
+          "type": "number",
+          "min": 1,
+          "max": 100,
+          "default": 10
+        }
+      ],
+      "itemsPath": "data.datas",
+      "item": {
+        "id": "id",
+        "title": "title",
+        "subtitle": "category_name",
+        "image": "image",
+        "meta": "published_at"
+      },
+      "pagination": {
+        "total": "data.total",
+        "lastPage": "data.lastPage"
+      },
+      "onTap": {
+        "goto": "detail",
+        "param": "id"
+      },
+      "variant": "article"
+    },
+    {
+      "id": "detail",
+      "type": "detail",
+      "title": "文章详情",
+      "api": {
+        "path": "/api/sys/articles/detail",
+        "body": {
+          "id": "{{id}}"
+        }
+      },
+      "fields": [
+        {
+          "label": "标题",
+          "path": "data.title",
+          "asTitle": true
+        },
+        {
+          "label": "分类",
+          "path": "data.category_name",
+          "inSub": true
+        },
+        {
+          "label": "作者",
+          "path": "data.author",
+          "inSub": true
+        },
+        {
+          "label": "发布时间",
+          "path": "data.published_at",
+          "inSub": true
+        },
+        {
+          "label": "封面",
+          "path": "data.image",
+          "type": "image"
+        },
+        {
+          "label": "摘要",
+          "path": "data.summary"
+        },
+        {
+          "label": "关键词",
+          "path": "data.keywords"
+        },
+        {
+          "label": "正文",
+          "path": "data.content",
+          "type": "html"
+        }
+      ],
+      "variant": "article"
+    },
+    {
+      "id": "notices",
+      "type": "list",
+      "title": "公告",
+      "api": {
+        "path": "/api/sys/notices/list",
+        "body": {
+          "page": "{{page}}",
+          "pagesize": "{{pagesize}}"
+        }
+      },
+      "state": {
+        "page": 1,
+        "pagesize": 10
+      },
+      "itemsPath": "data.datas",
+      "item": {
+        "id": "id",
+        "title": "title",
+        "image": "image",
+        "meta": "published_at"
+      },
+      "pagination": {
+        "total": "data.total",
+        "lastPage": "data.lastPage"
+      },
+      "onTap": {
+        "goto": "noticeDetail",
+        "param": "id"
+      },
+      "variant": "notice"
+    },
+    {
+      "id": "noticeDetail",
+      "type": "detail",
+      "title": "公告详情",
+      "api": {
+        "path": "/api/sys/notices/detail",
+        "body": {
+          "id": "{{id}}"
+        }
+      },
+      "fields": [
+        {
+          "label": "标题",
+          "path": "data.title",
+          "asTitle": true
+        },
+        {
+          "label": "发布时间",
+          "path": "data.published_at",
+          "inSub": true
+        },
+        {
+          "label": "封面",
+          "path": "data.image",
+          "type": "image"
+        },
+        {
+          "label": "正文",
+          "path": "data.content",
+          "type": "html"
+        }
+      ],
+      "showRaw": true,
+      "variant": "notice"
+    },
+    {
+      "id": "noticeLatest",
+      "type": "detail",
+      "title": "最新公告",
+      "api": {
+        "path": "/api/sys/notices/latest",
+        "body": {}
+      },
+      "fields": [
+        {
+          "label": "标题",
+          "path": "data.title",
+          "asTitle": true
+        },
+        {
+          "label": "发布时间",
+          "path": "data.published_at",
+          "inSub": true
+        },
+        {
+          "label": "封面",
+          "path": "data.image",
+          "type": "image"
+        },
+        {
+          "label": "正文",
+          "path": "data.content",
+          "type": "html"
+        }
+      ]
+    },
+    {
+      "id": "faqCategories",
+      "type": "list",
+      "title": "问题分类",
+      "api": {
+        "path": "/api/sys/faq/categories",
+        "body": {}
+      },
+      "itemsPath": "data",
+      "item": {
+        "id": "id",
+        "title": "name"
+      },
+      "onTap": {
+        "goto": "faqQuestions",
+        "param": "category_id"
+      },
+      "variant": "faqCategory"
+    },
+    {
+      "id": "faqQuestions",
+      "type": "list",
+      "title": "问题列表",
+      "api": {
+        "path": "/api/sys/faq/questions",
+        "body": {
+          "category_id": "{{category_id}}",
+          "page": "{{page}}",
+          "pagesize": "{{pagesize}}"
+        }
+      },
+      "state": {
+        "page": 1,
+        "pagesize": 10
+      },
+      "itemsPath": "data.datas",
+      "item": {
+        "id": "id",
+        "title": "question",
+        "subtitle": "category_name"
+      },
+      "pagination": {
+        "total": "data.total",
+        "lastPage": "data.lastPage"
+      },
+      "onTap": {
+        "goto": "faqAnswer",
+        "mode": "local"
+      },
+      "variant": "faq"
+    },
+    {
+      "id": "faqAnswer",
+      "type": "local",
+      "title": "答案",
+      "fields": [
+        {
+          "label": "问题",
+          "path": "question",
+          "asTitle": true
+        },
+        {
+          "label": "分类",
+          "path": "category_name",
+          "inSub": true
+        },
+        {
+          "label": "回答",
+          "path": "answer",
+          "type": "html"
+        }
+      ]
+    },
+    {
+      "id": "agreements",
+      "type": "list",
+      "title": "协议与政策",
+      "api": {
+        "path": "/api/sys/agreements/list",
+        "body": {}
+      },
+      "itemsPath": "data",
+      "item": {
+        "id": "id",
+        "title": "title"
+      },
+      "onTap": {
+        "goto": "agreementDetail",
+        "param": "id"
+      },
+      "variant": "doc"
+    },
+    {
+      "id": "agreementDetail",
+      "type": "detail",
+      "title": "协议详情",
+      "api": {
+        "path": "/api/sys/agreements/detail",
+        "body": {
+          "id": "{{id}}"
+        }
+      },
+      "fields": [
+        {
+          "label": "标题",
+          "path": "data.title",
+          "asTitle": true
+        },
+        {
+          "label": "正文",
+          "path": "data.content",
+          "type": "html"
+        }
+      ],
+      "showRaw": true,
+      "variant": "doc"
+    },
+    {
+      "id": "banners",
+      "type": "list",
+      "title": "轮播图",
+      "api": {
+        "path": "/api/sys/banners/list",
+        "body": {
+          "position": "{{position}}"
+        }
+      },
+      "state": {
+        "position": "home"
+      },
+      "filters": [
+        {
+          "key": "position",
+          "label": "位置",
+          "type": "text",
+          "default": "home"
+        }
+      ],
+      "itemsPath": "data",
+      "item": {
+        "id": "id",
+        "title": "position_name",
+        "subtitle": "link_type_name",
+        "image": "image",
+        "meta": "link_value"
+      }
+    },
+    {
+      "id": "configs",
+      "type": "form",
+      "title": "系统配置",
+      "api": {
+        "path": "/api/sys/configs",
+        "body": {}
+      },
+      "fields": [],
+      "submitText": "读取配置",
+      "result": "raw"
+    },
+    {
+      "id": "login",
+      "type": "form",
+      "title": "登录",
+      "api": {
+        "path": "/api/login/password/login",
+        "body": {
+          "account": "{{account}}",
+          "password": "{{password}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "account",
+          "label": "账号",
+          "required": true,
+          "placeholder": "手机号 / 邮箱 / 账号"
+        },
+        {
+          "key": "password",
+          "label": "密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "onSuccess": {
+        "goto": "userInfo",
+        "toast": "登录成功，token 已自动填入"
+      },
+      "variant": "auth",
+      "subtitle": "欢迎回来，登录后继续",
+      "links": [
+        {
+          "label": "验证码登录",
+          "goto": "phoneLogin"
+        },
+        {
+          "label": "注册账号",
+          "goto": "registerPhone"
+        },
+        {
+          "label": "找回密码",
+          "goto": "forgotPhone"
+        },
+        {
+          "label": "其他登录方式",
+          "goto": "authMenu"
+        }
+      ]
+    },
+    {
+      "id": "userEdit",
+      "type": "form",
+      "title": "修改资料",
+      "api": {
+        "path": "/api/user/update",
+        "body": {
+          "avatar": "{{avatar}}",
+          "nickname": "{{nickname}}",
+          "signature": "{{signature}}",
+          "gender": "{{gender}}",
+          "birthday": "{{birthday}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "avatar",
+          "label": "头像",
+          "type": "image",
+          "hint": "建议 1:1 正方形，jpg/png，上传后自动回填相对路径",
+          "preview": "{{userAvatar}}"
+        },
+        {
+          "key": "nickname",
+          "label": "昵称",
+          "default": "{{userNickname}}"
+        },
+        {
+          "key": "signature",
+          "label": "签名",
+          "default": "{{userSignature}}"
+        },
+        {
+          "key": "gender",
+          "label": "性别",
+          "type": "select",
+          "options": [
+            {
+              "value": "",
+              "label": "不修改"
+            },
+            {
+              "value": "1",
+              "label": "男"
+            },
+            {
+              "value": "2",
+              "label": "女"
+            }
+          ],
+          "default": "{{userGender}}"
+        },
+        {
+          "key": "birthday",
+          "label": "生日",
+          "placeholder": "1998-06-15",
+          "default": "{{userBirthday}}"
+        }
+      ],
+      "submitText": "保存",
+      "onSuccess": {
+        "goto": "userInfo",
+        "toast": "已保存"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "feedbackList",
+      "type": "list",
+      "title": "我的反馈",
+      "api": {
+        "path": "/api/feedback/list",
+        "body": {
+          "page": "{{page}}",
+          "pagesize": "{{pagesize}}"
+        }
+      },
+      "state": {
+        "page": 1,
+        "pagesize": 10
+      },
+      "itemsPath": "data.datas",
+      "item": {
+        "id": "id",
+        "title": "title",
+        "subtitle": "status_name",
+        "meta": "created_at"
+      },
+      "pagination": {
+        "total": "data.total",
+        "lastPage": "data.lastPage"
+      },
+      "onTap": {
+        "goto": "feedbackDetail",
+        "param": "id"
+      },
+      "fab": {
+        "label": "+ 提交反馈",
+        "goto": "feedbackNew"
+      },
+      "variant": "feedback",
+      "loginRequired": true,
+      "emptyAction": {
+        "label": "提交第一条反馈",
+        "goto": "feedbackNew"
+      }
+    },
+    {
+      "id": "feedbackNew",
+      "type": "form",
+      "title": "提交反馈",
+      "api": {
+        "path": "/api/feedback/submit",
+        "body": {
+          "title": "{{title}}",
+          "content": "{{content}}",
+          "contact_name": "{{contact_name}}",
+          "contact_phone": "{{contact_phone}}"
+        }
+      },
+      "table": "user_feedbacks",
+      "fields": [
+        {
+          "key": "title",
+          "label": "标题",
+          "required": true
+        },
+        {
+          "key": "content",
+          "label": "内容",
+          "type": "textarea",
+          "required": true
+        },
+        {
+          "key": "contact_name",
+          "label": "联系人",
+          "required": true
+        },
+        {
+          "key": "contact_phone",
+          "label": "联系手机号",
+          "required": true
+        }
+      ],
+      "submitText": "提交",
+      "onSuccess": {
+        "goto": "feedbackList",
+        "toast": "提交成功"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "feedbackDetail",
+      "type": "detail",
+      "title": "反馈详情",
+      "api": {
+        "path": "/api/feedback/detail",
+        "body": {
+          "id": "{{id}}"
+        }
+      },
+      "fields": [
+        {
+          "label": "标题",
+          "path": "data.title",
+          "asTitle": true
+        },
+        {
+          "label": "状态",
+          "path": "data.status_name",
+          "inSub": true
+        },
+        {
+          "label": "提交时间",
+          "path": "data.created_at",
+          "inSub": true
+        },
+        {
+          "label": "联系人",
+          "path": "data.contact_name"
+        },
+        {
+          "label": "联系手机号",
+          "path": "data.contact_phone"
+        },
+        {
+          "label": "内容",
+          "path": "data.content"
+        },
+        {
+          "label": "客服回复",
+          "path": "data.reply"
+        }
+      ],
+      "variant": "feedback",
+      "loginRequired": true
+    },
+    {
+      "id": "messageDetail",
+      "type": "detail",
+      "title": "消息详情",
+      "api": {
+        "path": "/api/messages/{{id}}",
+        "body": {}
+      },
+      "fields": [
+        {
+          "label": "标题",
+          "path": "data.title",
+          "asTitle": true
+        },
+        {
+          "label": "类型",
+          "path": "data.type_label",
+          "inSub": true
+        },
+        {
+          "label": "时间",
+          "path": "data.created_at",
+          "inSub": true
+        },
+        {
+          "label": "封面",
+          "path": "data.image",
+          "type": "image"
+        },
+        {
+          "label": "内容",
+          "path": "data.content",
+          "type": "html"
+        }
+      ],
+      "variant": "message"
+    },
+    {
+      "id": "tools",
+      "type": "links",
+      "title": "工具",
+      "items": [
+        {
+          "header": "消息"
+        },
+        {
+          "label": "未读统计",
+          "desc": "未读数与各类型最新消息",
+          "goto": "unreadCount",
+          "icon": "chat"
+        },
+        {
+          "label": "全部已读",
+          "desc": "按类型一键已读",
+          "goto": "readAll",
+          "icon": "check"
+        },
+        {
+          "header": "账号"
+        },
+        {
+          "label": "修改资料",
+          "desc": "昵称 / 头像 / 签名 / 性别 / 生日",
+          "goto": "userEdit",
+          "icon": "user"
+        },
+        {
+          "label": "账号安全",
+          "desc": "密码、手机、邮箱、退出、注销",
+          "goto": "security",
+          "icon": "doc"
+        },
+        {
+          "header": "其它"
+        },
+        {
+          "label": "文件上传",
+          "desc": "multipart/form-data",
+          "goto": "upload",
+          "icon": "upload"
+        },
+        {
+          "label": "对接须知",
+          "desc": "GET 文档接口（原始 JSON）",
+          "goto": "docs",
+          "icon": "code"
+        }
+      ]
+    },
+    {
+      "id": "unreadCount",
+      "type": "form",
+      "title": "未读统计",
+      "api": {
+        "path": "/api/messages/unread-count",
+        "body": {}
+      },
+      "fields": [],
+      "submitText": "查询",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "readAll",
+      "type": "form",
+      "title": "全部已读",
+      "api": {
+        "path": "/api/messages/read-all",
+        "body": {
+          "type": "{{type}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "type",
+          "label": "类型",
+          "type": "select",
+          "options": [
+            {
+              "value": "",
+              "label": "全部类型"
+            },
+            {
+              "value": "1",
+              "label": "系统消息"
+            },
+            {
+              "value": "2",
+              "label": "订单消息"
+            }
+          ],
+          "default": ""
+        }
+      ],
+      "submitText": "标记已读",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "security",
+      "type": "links",
+      "title": "账号安全",
+      "items": [
+        {
+          "header": "密码"
+        },
+        {
+          "label": "改密码 · 旧密码一步",
+          "desc": "old_password + 新密码",
+          "goto": "passwordOldUpdate",
+          "icon": "lock"
+        },
+        {
+          "label": "改密码 · 旧密码验证",
+          "desc": "verify_token 两步",
+          "goto": "passwordOldVerify",
+          "icon": "lock"
+        },
+        {
+          "label": "改密码 · 手机一步",
+          "desc": "手机验证码 + 新密码",
+          "goto": "passwordPhoneUpdate",
+          "icon": "lock"
+        },
+        {
+          "label": "改密码 · 手机验证",
+          "desc": "验证码 + verify_token",
+          "goto": "passwordPhoneVerify",
+          "icon": "lock"
+        },
+        {
+          "label": "改密码 · 邮箱一步",
+          "desc": "邮箱验证码 + 新密码",
+          "goto": "passwordEmailUpdate",
+          "icon": "lock"
+        },
+        {
+          "label": "改密码 · 邮箱验证",
+          "desc": "验证码 + verify_token",
+          "goto": "passwordEmailVerify",
+          "icon": "lock"
+        },
+        {
+          "header": "手机号"
+        },
+        {
+          "label": "换手机 · 一步",
+          "desc": "旧手机 + 新手机验证码",
+          "goto": "phoneUpdate",
+          "icon": "phone"
+        },
+        {
+          "label": "换手机 · 两步",
+          "desc": "验证旧手机 → 验证新手机",
+          "goto": "phoneVerifyOld",
+          "icon": "phone"
+        },
+        {
+          "label": "绑定新手机 · 直接换",
+          "desc": "只验证新手机",
+          "goto": "phoneUpdateNew",
+          "icon": "phone"
+        },
+        {
+          "header": "邮箱"
+        },
+        {
+          "label": "换邮箱 · 一步",
+          "desc": "旧邮箱 + 新邮箱验证码",
+          "goto": "emailUpdate",
+          "icon": "mail"
+        },
+        {
+          "label": "换邮箱 · 两步",
+          "desc": "验证旧邮箱 → 验证新邮箱",
+          "goto": "emailVerifyOld",
+          "icon": "mail"
+        },
+        {
+          "label": "绑定新邮箱 · 直接换",
+          "desc": "只验证新邮箱",
+          "goto": "emailUpdateNew",
+          "icon": "mail"
+        },
+        {
+          "header": "会话"
+        },
+        {
+          "label": "退出登录",
+          "desc": "清掉当前 token",
+          "goto": "logout",
+          "icon": "logout"
+        },
+        {
+          "label": "注销账号",
+          "desc": "不可恢复，需要输入确认词",
+          "goto": "cancel",
+          "icon": "shield"
+        }
+      ],
+      "loginRequired": true
+    },
+    {
+      "id": "passwordOldUpdate",
+      "type": "form",
+      "title": "改密码 · 旧密码一步",
+      "api": {
+        "path": "/api/user/password/old/update",
+        "body": {
+          "old_password": "{{old_password}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "old_password",
+          "label": "旧密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "修改密码",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "passwordOldVerify",
+      "type": "form",
+      "title": "改密码 · 验证旧密码",
+      "api": {
+        "path": "/api/user/password/old/verify",
+        "body": {
+          "old_password": "{{old_password}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "old_password",
+          "label": "旧密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "验证",
+      "capture": {
+        "verifyToken": "data.verify_token"
+      },
+      "onSuccess": {
+        "goto": "passwordOldChange"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "passwordOldChange",
+      "type": "form",
+      "title": "改密码 · 提交新密码",
+      "api": {
+        "path": "/api/user/password/old/change",
+        "body": {
+          "verify_token": "{{verifyToken}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "verify_token",
+          "label": "验证令牌",
+          "required": true,
+          "default": "{{verifyToken}}",
+          "hint": "上一步自动填入"
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "确认修改",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "passwordPhoneUpdate",
+      "type": "form",
+      "title": "改密码 · 手机一步",
+      "api": {
+        "path": "/api/user/password/phone/update",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "修改密码",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "passwordPhoneVerify",
+      "type": "form",
+      "title": "改密码 · 验证手机",
+      "api": {
+        "path": "/api/user/password/phone/verify",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "验证",
+      "capture": {
+        "verifyToken": "data.verify_token"
+      },
+      "onSuccess": {
+        "goto": "passwordPhoneChange"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "passwordPhoneChange",
+      "type": "form",
+      "title": "改密码 · 手机验证后",
+      "api": {
+        "path": "/api/user/password/phone/change",
+        "body": {
+          "verify_token": "{{verifyToken}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "verify_token",
+          "label": "验证令牌",
+          "required": true,
+          "default": "{{verifyToken}}"
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "确认修改",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "passwordEmailUpdate",
+      "type": "form",
+      "title": "改密码 · 邮箱一步",
+      "api": {
+        "path": "/api/user/password/email/update",
+        "body": {
+          "email": "{{email}}",
+          "code": "{{code}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "email",
+          "label": "邮箱",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "邮箱验证码",
+          "required": true
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "修改密码",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "passwordEmailVerify",
+      "type": "form",
+      "title": "改密码 · 验证邮箱",
+      "api": {
+        "path": "/api/user/password/email/verify",
+        "body": {
+          "email": "{{email}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "email",
+          "label": "邮箱",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "验证",
+      "capture": {
+        "verifyToken": "data.verify_token"
+      },
+      "onSuccess": {
+        "goto": "passwordEmailChange"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "passwordEmailChange",
+      "type": "form",
+      "title": "改密码 · 邮箱验证后",
+      "api": {
+        "path": "/api/user/password/email/change",
+        "body": {
+          "verify_token": "{{verifyToken}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "verify_token",
+          "label": "验证令牌",
+          "required": true,
+          "default": "{{verifyToken}}"
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "确认修改",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "phoneUpdate",
+      "type": "form",
+      "title": "换手机 · 一步",
+      "api": {
+        "path": "/api/user/phone/update",
+        "body": {
+          "old_phone": "{{old_phone}}",
+          "old_code": "{{old_code}}",
+          "new_phone": "{{new_phone}}",
+          "new_code": "{{new_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "old_phone",
+          "label": "旧手机号",
+          "required": true
+        },
+        {
+          "key": "old_code",
+          "label": "旧手机验证码",
+          "required": true
+        },
+        {
+          "key": "new_phone",
+          "label": "新手机号",
+          "required": true
+        },
+        {
+          "key": "new_code",
+          "label": "新手机验证码",
+          "required": true
+        }
+      ],
+      "submitText": "换绑",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "phoneVerifyOld",
+      "type": "form",
+      "title": "换手机 · 验证旧手机",
+      "api": {
+        "path": "/api/user/phone/verify-old",
+        "body": {
+          "old_phone": "{{old_phone}}",
+          "old_code": "{{old_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "old_phone",
+          "label": "旧手机号",
+          "required": true
+        },
+        {
+          "key": "old_code",
+          "label": "旧手机验证码",
+          "required": true
+        }
+      ],
+      "submitText": "验证旧手机",
+      "capture": {
+        "verifyToken": "data.verify_token"
+      },
+      "onSuccess": {
+        "goto": "phoneChange"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "phoneChange",
+      "type": "form",
+      "title": "换手机 · 验证新手机",
+      "api": {
+        "path": "/api/user/phone/change",
+        "body": {
+          "verify_token": "{{verifyToken}}",
+          "new_phone": "{{new_phone}}",
+          "new_code": "{{new_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "verify_token",
+          "label": "验证令牌",
+          "required": true,
+          "default": "{{verifyToken}}"
+        },
+        {
+          "key": "new_phone",
+          "label": "新手机号",
+          "required": true
+        },
+        {
+          "key": "new_code",
+          "label": "新手机验证码",
+          "required": true
+        }
+      ],
+      "submitText": "确认换绑",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "phoneUpdateNew",
+      "type": "form",
+      "title": "直接绑新手机",
+      "api": {
+        "path": "/api/user/phone/update-new",
+        "body": {
+          "new_phone": "{{new_phone}}",
+          "new_code": "{{new_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "new_phone",
+          "label": "新手机号",
+          "required": true
+        },
+        {
+          "key": "new_code",
+          "label": "新手机验证码",
+          "required": true
+        }
+      ],
+      "submitText": "绑定",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "emailUpdate",
+      "type": "form",
+      "title": "换邮箱 · 一步",
+      "api": {
+        "path": "/api/user/email/update",
+        "body": {
+          "old_email": "{{old_email}}",
+          "old_code": "{{old_code}}",
+          "new_email": "{{new_email}}",
+          "new_code": "{{new_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "old_email",
+          "label": "旧邮箱",
+          "required": true
+        },
+        {
+          "key": "old_code",
+          "label": "旧邮箱验证码",
+          "required": true
+        },
+        {
+          "key": "new_email",
+          "label": "新邮箱",
+          "required": true
+        },
+        {
+          "key": "new_code",
+          "label": "新邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "换绑",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "emailVerifyOld",
+      "type": "form",
+      "title": "换邮箱 · 验证旧邮箱",
+      "api": {
+        "path": "/api/user/email/verify-old",
+        "body": {
+          "old_email": "{{old_email}}",
+          "old_code": "{{old_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "old_email",
+          "label": "旧邮箱",
+          "required": true
+        },
+        {
+          "key": "old_code",
+          "label": "旧邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "验证旧邮箱",
+      "capture": {
+        "verifyToken": "data.verify_token"
+      },
+      "onSuccess": {
+        "goto": "emailChange"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "emailChange",
+      "type": "form",
+      "title": "换邮箱 · 验证新邮箱",
+      "api": {
+        "path": "/api/user/email/change",
+        "body": {
+          "verify_token": "{{verifyToken}}",
+          "new_email": "{{new_email}}",
+          "new_code": "{{new_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "verify_token",
+          "label": "验证令牌",
+          "required": true,
+          "default": "{{verifyToken}}"
+        },
+        {
+          "key": "new_email",
+          "label": "新邮箱",
+          "required": true
+        },
+        {
+          "key": "new_code",
+          "label": "新邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "确认换绑",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "emailUpdateNew",
+      "type": "form",
+      "title": "直接绑新邮箱",
+      "api": {
+        "path": "/api/user/email/update-new",
+        "body": {
+          "new_email": "{{new_email}}",
+          "new_code": "{{new_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "new_email",
+          "label": "新邮箱",
+          "required": true
+        },
+        {
+          "key": "new_code",
+          "label": "新邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "绑定",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "logout",
+      "type": "form",
+      "title": "退出登录",
+      "api": {
+        "path": "/api/user/logout",
+        "body": {}
+      },
+      "fields": [],
+      "submitText": "退出登录",
+      "result": "raw",
+      "onSuccess": {
+        "clearToken": true,
+        "goto": "userInfo",
+        "toast": "已退出登录"
+      },
+      "loginRequired": true
+    },
+    {
+      "id": "cancel",
+      "type": "form",
+      "title": "注销账号",
+      "api": {
+        "path": "/api/user/cancel",
+        "body": {}
+      },
+      "fields": [
+        {
+          "key": "confirm_text",
+          "label": "确认词",
+          "required": true,
+          "match": "注销",
+          "hint": "输入「注销」两个字"
+        }
+      ],
+      "submitText": "永久注销",
+      "result": "raw",
+      "onSuccess": {
+        "clearToken": true,
+        "goto": "login",
+        "toast": "账号已注销"
+      },
+      "note": "不可恢复：注销后账号数据与登录态都会失效，只在测试账号上操作。",
+      "loginRequired": true
+    },
+    {
+      "id": "upload",
+      "type": "form",
+      "title": "文件上传",
+      "api": {
+        "path": "/api/sys/upload",
+        "multipart": true,
+        "body": {
+          "file": "{{file}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "file",
+          "label": "选择文件",
+          "type": "file",
+          "required": true
+        }
+      ],
+      "submitText": "上传",
+      "result": "raw",
+      "loginRequired": true
+    },
+    {
+      "id": "docs",
+      "type": "form",
+      "title": "对接须知",
+      "api": {
+        "path": "/api/docs/introduction",
+        "method": "GET",
+        "body": {}
+      },
+      "fields": [],
+      "submitText": "读取",
+      "result": "raw"
+    },
+    {
+      "id": "authMenu",
+      "type": "links",
+      "title": "登录与注册",
+      "items": [
+        {
+          "header": "注册（需验证码）"
+        },
+        {
+          "label": "手机号注册",
+          "desc": "账号 + 密码 + 手机验证码",
+          "goto": "registerPhone",
+          "icon": "user"
+        },
+        {
+          "label": "邮箱注册",
+          "desc": "账号 + 密码 + 邮箱验证码",
+          "goto": "registerEmail",
+          "icon": "mail"
+        },
+        {
+          "header": "验证码登录"
+        },
+        {
+          "label": "手机验证码登录",
+          "desc": "手机号 + 验证码",
+          "goto": "phoneLogin",
+          "icon": "phone"
+        },
+        {
+          "label": "邮箱验证码登录",
+          "desc": "邮箱 + 验证码",
+          "goto": "emailLogin",
+          "icon": "mail"
+        },
+        {
+          "label": "发送短信验证码",
+          "desc": "真实发短信，需配置短信服务",
+          "goto": "smsSend",
+          "icon": "bell"
+        },
+        {
+          "label": "发送邮箱验证码",
+          "desc": "真实发邮件，需配置邮件服务",
+          "goto": "emailSend",
+          "icon": "mail"
+        },
+        {
+          "header": "忘记密码"
+        },
+        {
+          "label": "手机找回密码",
+          "desc": "手机号 + 验证码 + 新密码",
+          "goto": "forgotPhone",
+          "icon": "lock"
+        },
+        {
+          "label": "邮箱找回密码",
+          "desc": "邮箱 + 验证码 + 新密码",
+          "goto": "forgotEmail",
+          "icon": "lock"
+        },
+        {
+          "header": "第三方登录"
+        },
+        {
+          "label": "微信小程序登录",
+          "desc": "wx.login 的 code",
+          "goto": "wechatMini",
+          "icon": "chat"
+        },
+        {
+          "label": "微信公众号登录",
+          "desc": "网页授权 code",
+          "goto": "wechatMp",
+          "icon": "chat"
+        },
+        {
+          "label": "微信 App 登录",
+          "desc": "App 授权 code",
+          "goto": "wechatApp",
+          "icon": "chat"
+        },
+        {
+          "label": "Apple 登录",
+          "desc": "identity_token",
+          "goto": "appleLogin",
+          "icon": "user"
+        },
+        {
+          "label": "易盾一键登录",
+          "desc": "token + access_token",
+          "goto": "yidunLogin",
+          "icon": "shield"
+        },
+        {
+          "header": "绑定手机（需先登录）"
+        },
+        {
+          "label": "小程序绑定手机",
+          "desc": "手机号 + 验证码",
+          "goto": "bindMini",
+          "icon": "phone"
+        },
+        {
+          "label": "公众号绑定手机",
+          "desc": "手机号 + 验证码",
+          "goto": "bindMp",
+          "icon": "phone"
+        },
+        {
+          "label": "App 绑定手机",
+          "desc": "手机号 + 验证码",
+          "goto": "bindApp",
+          "icon": "phone"
+        },
+        {
+          "label": "Apple 绑定手机",
+          "desc": "手机号 + 验证码",
+          "goto": "bindApple",
+          "icon": "phone"
+        }
+      ]
+    },
+    {
+      "id": "registerPhone",
+      "type": "form",
+      "title": "手机号注册",
+      "api": {
+        "path": "/api/login/password/register-by-phone",
+        "body": {
+          "account": "{{account}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}",
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "table": "users",
+      "fields": [
+        {
+          "key": "account",
+          "label": "账号",
+          "required": true,
+          "hint": "字母开头，4-20 位"
+        },
+        {
+          "key": "password",
+          "label": "密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "注册",
+      "result": "raw",
+      "variant": "auth",
+      "subtitle": "手机号注册新账号"
+    },
+    {
+      "id": "registerEmail",
+      "type": "form",
+      "title": "邮箱注册",
+      "api": {
+        "path": "/api/login/password/register-by-email",
+        "body": {
+          "account": "{{account}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}",
+          "email": "{{email}}",
+          "code": "{{code}}"
+        }
+      },
+      "table": "users",
+      "fields": [
+        {
+          "key": "account",
+          "label": "账号",
+          "required": true,
+          "hint": "字母开头，4-20 位"
+        },
+        {
+          "key": "password",
+          "label": "密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "email",
+          "label": "邮箱",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "注册",
+      "result": "raw",
+      "variant": "auth",
+      "subtitle": "邮箱注册新账号"
+    },
+    {
+      "id": "phoneLogin",
+      "type": "form",
+      "title": "手机验证码登录",
+      "api": {
+        "path": "/api/login/phone/login",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw",
+      "variant": "auth",
+      "subtitle": "手机验证码登录"
+    },
+    {
+      "id": "emailLogin",
+      "type": "form",
+      "title": "邮箱验证码登录",
+      "api": {
+        "path": "/api/login/email/login",
+        "body": {
+          "email": "{{email}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "email",
+          "label": "邮箱",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "邮箱验证码",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw",
+      "variant": "auth",
+      "subtitle": "邮箱验证码登录"
+    },
+    {
+      "id": "smsSend",
+      "type": "form",
+      "title": "发送短信验证码",
+      "api": {
+        "path": "/api/sms/send",
+        "body": {
+          "phone": "{{phone}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        }
+      ],
+      "submitText": "发送",
+      "result": "raw"
+    },
+    {
+      "id": "emailSend",
+      "type": "form",
+      "title": "发送邮箱验证码",
+      "api": {
+        "path": "/api/email/send",
+        "body": {
+          "email": "{{email}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "email",
+          "label": "邮箱",
+          "required": true
+        }
+      ],
+      "submitText": "发送",
+      "result": "raw"
+    },
+    {
+      "id": "forgotPhone",
+      "type": "form",
+      "title": "手机找回密码",
+      "api": {
+        "path": "/api/login/forgot-password/phone",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "重置密码",
+      "result": "raw",
+      "variant": "auth",
+      "subtitle": "通过手机号重置密码"
+    },
+    {
+      "id": "forgotEmail",
+      "type": "form",
+      "title": "邮箱找回密码",
+      "api": {
+        "path": "/api/login/forgot-password/email",
+        "body": {
+          "email": "{{email}}",
+          "code": "{{code}}",
+          "password": "{{password}}",
+          "password_confirmation": "{{password_confirmation}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "email",
+          "label": "邮箱",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "邮箱验证码",
+          "required": true
+        },
+        {
+          "key": "password",
+          "label": "新密码",
+          "type": "password",
+          "required": true
+        },
+        {
+          "key": "password_confirmation",
+          "label": "确认新密码",
+          "type": "password",
+          "required": true
+        }
+      ],
+      "submitText": "重置密码",
+      "result": "raw",
+      "variant": "auth",
+      "subtitle": "通过邮箱重置密码"
+    },
+    {
+      "id": "wechatMini",
+      "type": "form",
+      "title": "微信小程序登录",
+      "api": {
+        "path": "/api/login/wechat-mini/login",
+        "body": {
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "code",
+          "label": "wx.login code",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw"
+    },
+    {
+      "id": "wechatMp",
+      "type": "form",
+      "title": "微信公众号登录",
+      "api": {
+        "path": "/api/login/wechat-mp/login",
+        "body": {
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "code",
+          "label": "网页授权 code",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw"
+    },
+    {
+      "id": "wechatApp",
+      "type": "form",
+      "title": "微信 App 登录",
+      "api": {
+        "path": "/api/login/wechat-app/login",
+        "body": {
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "code",
+          "label": "App 授权 code",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw"
+    },
+    {
+      "id": "appleLogin",
+      "type": "form",
+      "title": "Apple 登录",
+      "api": {
+        "path": "/api/login/apple/login",
+        "body": {
+          "identity_token": "{{identity_token}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "identity_token",
+          "label": "identity_token",
+          "type": "textarea",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw"
+    },
+    {
+      "id": "yidunLogin",
+      "type": "form",
+      "title": "易盾一键登录",
+      "api": {
+        "path": "/api/login/yidun/login",
+        "body": {
+          "token": "{{token}}",
+          "access_token": "{{access_token}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "token",
+          "label": "token",
+          "required": true
+        },
+        {
+          "key": "access_token",
+          "label": "access_token",
+          "required": true
+        }
+      ],
+      "submitText": "登录",
+      "result": "raw"
+    },
+    {
+      "id": "bindMini",
+      "type": "form",
+      "title": "小程序绑定手机",
+      "api": {
+        "path": "/api/login/wechat-mini/bind-phone",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "绑定",
+      "result": "raw"
+    },
+    {
+      "id": "bindMp",
+      "type": "form",
+      "title": "公众号绑定手机",
+      "api": {
+        "path": "/api/login/wechat-mp/bind-phone",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "绑定",
+      "result": "raw"
+    },
+    {
+      "id": "bindApp",
+      "type": "form",
+      "title": "App 绑定手机",
+      "api": {
+        "path": "/api/login/wechat-app/bind-phone",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "绑定",
+      "result": "raw"
+    },
+    {
+      "id": "bindApple",
+      "type": "form",
+      "title": "Apple 绑定手机",
+      "api": {
+        "path": "/api/login/apple/bind-phone",
+        "body": {
+          "phone": "{{phone}}",
+          "code": "{{code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "phone",
+          "label": "手机号",
+          "required": true
+        },
+        {
+          "key": "code",
+          "label": "短信验证码",
+          "required": true
+        }
+      ],
+      "submitText": "绑定",
+      "result": "raw"
+    }
+  ]
+}
