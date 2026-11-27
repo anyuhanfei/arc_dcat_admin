@@ -82,11 +82,21 @@ function return_data(
  * API 返回数据规范化：递归把 data 中的 null 值转成空字符串，避免前端收到 null
  *  只处理 array 与 null；其它类型（Model/Collection/Carbon/int/string/bool 等）原样返回，
  *  交给后续 response()->json() 自行序列化，不破坏现有行为。
+ *  另外剔除 Resource 里 ->when(条件不成立) 产生的 MissingValue：
+ *  控制器统一用 (new XxxResource(...))->toArray($request) 取数组，MissingValue 不会被 JsonResource 过滤，
+ *  直接 json 编码会变成 {}，导致前端把"字段不该出现"误判成"字段为空对象"，故在此按 when() 语义直接删键。
  */
 function api_normalize_data(mixed $data): mixed
 {
+    if ($data instanceof \Illuminate\Http\Resources\MissingValue) {
+        return null;
+    }
     if (is_array($data)) {
         foreach ($data as $k => $v) {
+            if ($v instanceof \Illuminate\Http\Resources\MissingValue) {
+                unset($data[$k]);
+                continue;
+            }
             $data[$k] = api_normalize_data($v);
         }
         return $data;

@@ -858,6 +858,21 @@
           "desc": "/api/login/apple/bind-phone",
           "goto": "bindApple",
           "icon": "code"
+        },
+        {
+          "header": "App 版本"
+        },
+        {
+          "label": "最新版本",
+          "desc": "/api/sys/app-versions/latest",
+          "goto": "appVersionLatest",
+          "icon": "code"
+        },
+        {
+          "label": "版本列表",
+          "desc": "/api/sys/app-versions/list",
+          "goto": "appVersions",
+          "icon": "code"
         }
       ],
       "note": "这里保留每个接口的独立调试页；正常 App 流程请从四个 Tab 进入。"
@@ -3000,6 +3015,76 @@
         }
       ],
       "submitText": "绑定",
+      "result": "raw"
+    },
+    {
+      "id": "appVersionLatest",
+      "type": "form",
+      "title": "最新 App 版本",
+      "api": {
+        "path": "/api/sys/app-versions/latest",
+        "body": {
+          "app_key": "{{app_key}}",
+          "version_code": "{{version_code}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "app_key",
+          "label": "端",
+          "type": "select",
+          "options": [
+            {
+              "value": "user",
+              "label": "用户端"
+            },
+            {
+              "value": "staff",
+              "label": "员工端"
+            }
+          ],
+          "default": "user",
+          "required": true
+        },
+        {
+          "key": "version_code",
+          "label": "客户端当前版本号（数字，可选）",
+          "default": "100"
+        }
+      ],
+      "submitText": "查询",
+      "result": "raw"
+    },
+    {
+      "id": "appVersions",
+      "type": "form",
+      "title": "App 版本列表",
+      "api": {
+        "path": "/api/sys/app-versions/list",
+        "body": {
+          "app_key": "{{app_key}}"
+        }
+      },
+      "fields": [
+        {
+          "key": "app_key",
+          "label": "端",
+          "type": "select",
+          "options": [
+            {
+              "value": "user",
+              "label": "用户端"
+            },
+            {
+              "value": "staff",
+              "label": "员工端"
+            }
+          ],
+          "default": "user",
+          "required": true
+        }
+      ],
+      "submitText": "查询",
       "result": "raw"
     }
   ]
