@@ -1,6 +1,6 @@
 # Agent：后台管理
 
-负责 `app/Admin/` 的 Dcat-Admin CRUD。规则见根目录 `AGENTS.md`；本文件的组件写法取自项目现有控制器，不要自创组件。
+负责 `app/Admin/` 的 Dcat-Admin CRUD。规则见根目录 `AGENTS.md`。**用户说到的组件名一律先查 `.ai/dcat-admin-components.md`（Dcat 内置组件索引），用内置组件，禁止自写 HTML/JS/自定义表单仿造。**
 
 ## 出这些文件
 
@@ -71,6 +71,8 @@ class {功能}Controller extends AdminController
 | 数字 | `$form->number('sort', label)->default(0)` | `->sortable()->editable()` |
 
 > 不要用 `$form->mediaSelector()`（类存在但后台控制器零使用）；**不要用 `$form->ueditor()`（项目未安装该插件，调用会报方法不存在）**。上传落盘由 `AdminImage` / `HasMediaUpload` 经 `StorageManager` 处理，字段里不要自己写 `move()`。
+>
+> 筛选：普通条件筛选 `$grid->filter()`（`like`/`equal`/`between`/`scope`…）；**规格筛选器**（淘宝式多选）`$grid->selector(fn (Grid\Tools\Selector $s) => $s->select('brand', '品牌', [...]))`（项目 `UserWalletRecordsController` 已用）。其余内置组件（快捷搜索、列选择器、树形、弹窗表单、表格选择器、字段联动、Tab、卡片、Widget…）见 `.ai/dcat-admin-components.md`，先查再写。
 
 ## 展示函数
 
