@@ -11,7 +11,7 @@ PHP ^8.4 · Laravel ^13 · Dcat Admin 2.0 · MySQL。中文回复。
 2. 文档 / SQL / 调试脚本等中间产物一律写 `tmp/`，文件名带时间戳（`tmp/` 已 gitignore）。
 3. 单文件且 ≤30 行、不新增文件、不改接口契约 → 主会话改；跨 2+ 文件 / 新增文件 / 新接口 / 新表 / 新页面 / 重构 → 派最轻子 Agent（交底：任务、涉及文件、完成标准、必读角色文件）。角色路由：`app/Api`→agent-api，`app/Admin`→agent-admin，`database/`+`app/Models`→agent-database，`app/Integrations`→agent-thirdparty，其余→agent-default。无子 Agent 通道时自己写；同模块按 database→api→admin 串行；同波不得两个子 Agent 写同一文件。
 4. 不熟的 API 先读 `vendor/` 源码；**Dcat 组件不自造**：用户说的组件名（如「规格筛选器」）就是内置组件，先查 `.ai/dcat-admin-components.md` 或 `vendor/dcat/laravel-admin/src`，查不到先追问，禁止自写 HTML/JS 仿造。
-5. 交付前真跑（curl / tinker / 实际 migrate / 无头 Playwright 冒烟，`data-test` + `window.__events` 见 `.ai/skills/api-console`），禁止用视觉方式点真实浏览器；改 API 必须同步 `public/dev-console/specs/app.json` 并跑冒烟；脚本测不到的交互标「待用户自测」；页面须 200、无 500。
+5. 交付前真跑（curl / tinker / 实际 migrate / 无头 Playwright 冒烟，`data-test` + `window.__events` 见 `.ai/skills/api-console`），禁止用视觉方式点真实浏览器；改 API 必须同步 `resources/dev-console` 对应页面并 `npm run dev-console:build` 后跑冒烟；预览台页面按真实 UI 复刻、禁止自设计、禁止流程演示/录制/回放；脚本测不到的交互标「待用户自测」；页面须 200、无 500。
 
 ## 细节层（按需读）
 
