@@ -6,6 +6,7 @@ import { useConfigStore } from '@/stores/config';
 import { useAuthStore } from '@/stores/auth';
 import { APP_NAME } from '@/config/app';
 import PageNav from '@/components/PageNav.vue';
+import PageDirectory from '@/components/PageDirectory.vue';
 import RequestPanel from '@/components/RequestPanel.vue';
 import RequestBadge from '@/components/RequestBadge.vue';
 import ConfigDialog from '@/components/ConfigDialog.vue';
@@ -98,6 +99,10 @@ watch(
             </header>
 
             <div class="dc-workbench">
+                <aside v-if="isDesktop" class="dc-directory-desk">
+                    <PageDirectory />
+                </aside>
+
                 <div class="dc-phone">
                     <div class="dc-phone-screen">
                         <PageNav v-if="!route.meta.bare" />
