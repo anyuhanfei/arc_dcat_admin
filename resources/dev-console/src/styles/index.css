@@ -144,9 +144,184 @@ img {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 24px;
+    gap: 20px;
     padding: 18px;
     background: radial-gradient(1200px 600px at 30% 0%, #f3f6fd 0%, #e4e9f2 70%);
+}
+
+/* 左侧页面目录 */
+.dc-directory-desk {
+    width: 222px;
+    height: 100%;
+    max-height: 844px;
+    flex: none;
+    border-radius: 18px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 18px 48px rgba(15, 23, 42, 0.12);
+    display: flex;
+    min-height: 0;
+}
+.dc-directory {
+    flex: 1;
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+.dir-head {
+    flex: none;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 10px 0 14px;
+    border-bottom: 1px solid var(--dc-line);
+    background: #fbfcfe;
+}
+.dir-head-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--dc-text);
+}
+.dir-head-count {
+    font-size: 11px;
+    color: var(--dc-sub);
+    margin-right: auto;
+}
+.dir-head-btn {
+    border: none;
+    background: #f1f5f9;
+    color: #475467;
+    font-size: 11px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.dir-head-btn:hover {
+    background: #e2e8f0;
+}
+.dir-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 8px 6px;
+}
+.dir-foot {
+    flex: none;
+    padding: 8px 12px;
+    border-top: 1px solid var(--dc-line);
+    font-size: 11px;
+    line-height: 1.5;
+    color: #98a2b3;
+}
+.dir-group-head {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: left;
+}
+.dir-group-head:hover {
+    background: #f4f6fb;
+}
+.dir-caret {
+    font-size: 10px;
+    color: #98a2b3;
+    width: 12px;
+    flex: none;
+}
+.dir-group-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dir-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 27px;
+    border: none;
+    background: transparent;
+    color: #475467;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 6px;
+    text-align: left;
+    padding-right: 8px;
+}
+.dir-item:hover {
+    background: #f4f6fb;
+    color: #1b2233;
+}
+.dir-item.is-active {
+    background: var(--dc-primary-soft);
+    color: var(--dc-primary);
+    font-weight: 600;
+}
+.dir-item-dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.45;
+    flex: none;
+}
+.dir-item.is-active .dir-item-dot {
+    opacity: 1;
+}
+.dir-item-title {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.dir-badge {
+    flex: none;
+    font-size: 10px;
+    line-height: 16px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #fff4e5;
+    color: #b54708;
+}
+.dir-item.is-active .dir-badge {
+    background: #fff;
+}
+@media (max-width: 1360px) {
+    .dc-workbench {
+        gap: 14px;
+        padding: 14px;
+    }
+    .dc-directory-desk {
+        width: 196px;
+    }
+    .dc-panel-desk {
+        min-width: 340px;
+    }
+}
+@media (max-width: 1180px) {
+    .dc-workbench {
+        gap: 10px;
+        padding: 10px;
+    }
+    .dc-directory-desk {
+        width: 182px;
+    }
+    .dc-phone {
+        width: 374px;
+    }
 }
 
 .dc-phone {
@@ -190,10 +365,11 @@ img {
 }
 
 .dc-panel-desk {
-    width: 440px;
+    flex: 1 1 520px;
+    min-width: 380px;
+    max-width: 860px;
     height: 100%;
     max-height: 844px;
-    flex: none;
     border-radius: 18px;
     overflow: hidden;
     background: #fff;
@@ -1497,4 +1673,30 @@ img {
 [data-test="security"] .van-cell__label {
     font-size: 12px;
     line-height: 1.5;
+}
+
+/* 目录 + 日志面板的窄屏桌面兜底（放在文件末尾以覆盖基础宽度） */
+@media (max-width: 1360px) {
+    .dc-workbench {
+        gap: 14px;
+        padding: 14px;
+    }
+    .dc-directory-desk {
+        width: 196px;
+    }
+    .dc-panel-desk {
+        min-width: 340px;
+    }
+}
+@media (max-width: 1180px) {
+    .dc-workbench {
+        gap: 10px;
+        padding: 10px;
+    }
+    .dc-directory-desk {
+        width: 182px;
+    }
+    .dc-phone {
+        width: 374px;
+    }
 }

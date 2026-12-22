@@ -1,7 +1,7 @@
 # App 预览台（Vue 3 + Vant H5）
 
 本地开发用的 H5 App 预览台，源码在 `resources/dev-console`，构建产物输出到 `public/dev-console`。
-桌面端展示「手机壳 + 右侧请求日志面板」，移动端全屏显示。
+桌面端展示「左侧页面目录 + 手机壳 + 右侧请求日志面板」，移动端全屏显示（目录与日志面板隐藏）。
 
 - 访问地址：`http://<本地 APP_URL 的 host>/dev-console/index.html`
 - 仅用于本地开发调试，不要暴露到生产环境。
@@ -23,8 +23,10 @@ resources/dev-console/
 ├── index.html
 └── src/
     ├── main.js                 # 入口：Pinia / Router / Vant 全量引入
-    ├── App.vue                 # 外壳：顶栏、手机壳、日志面板、Tabbar、环境弹窗
+    ├── App.vue                 # 外壳：顶栏、页面目录、手机壳、日志面板、Tabbar、环境弹窗
     ├── config/app.js           # App 名称、Slogan、文档地址、上传配置、消息类型（新项目先改这里）
+    ├── config/directory.js     # 左侧页面目录树（分组 / 页面 / 动态详情页）
+    ├── config/security.js      # 账号安全方法配置（一步 / 两步 / 不验证）
     ├── router/index.js         # hash 路由 + 登录守卫
     ├── api/http.js             # axios 封装：Bearer、日志记录、错误转换
     ├── api/index.js
@@ -34,7 +36,7 @@ resources/dev-console/
     │   └── console.js          # 请求日志、Swagger 解析、window.__events
     ├── utils/error.js          # ApiError
     ├── utils/format.js         # 脱敏、curl、复制等
-    ├── components/             # PageNav / RequestBadge / RequestPanel / ConfigDialog / ImagePicker / CodeButton / SmartImage / EmptyState / LoadError
+    ├── components/             # PageNav / PageDirectory / DirectoryNode / RequestBadge / RequestPanel / ConfigDialog / ImagePicker / CodeButton / SmartImage / EmptyState / LoadError
     ├── views/                  # 各页面
     └── styles/index.css
 ```
@@ -63,6 +65,13 @@ resources/dev-console/
 | `/docs` | 对接须知 | `GET /api/docs/introduction` |
 | `/app-version` | App 版本 | `latest` + `list` |
 | `/devtools`、`/devtools/call?method=&path=` | 全部接口调试 | 按 Swagger JSON 列出全部接口并真实发送 |
+
+## 布局与页面目录
+
+- **桌面端三栏**：左侧页面目录（默认 222px，1360px 以下 196px，1180px 以下 182px）→ 手机壳（390px）→ 右侧请求日志面板（弹性宽度 520~860px，最小 380px）。
+- **页面目录**：所有页面按 6 个一级分组（主 Tab、登录与注册、内容与帮助、账号安全、我的服务、设置与开发者）分组展示，账号安全下再分密码 / 手机号 / 邮箱二级分组；默认全部展开，可点击分组折叠 / 展开，也可「收起 / 展开」全部；当前页自动高亮并滚动到可见位置，点击即跳转。
+- **动态参数页**（如消息详情、资讯详情、接口调试）：目录中带「详情」标记，点击先进入对应列表页。
+- 移动端（<1024px）不显示目录与日志面板，保持全屏 H5。
 
 ## 调试能力
 
