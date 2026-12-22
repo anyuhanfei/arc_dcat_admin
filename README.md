@@ -158,9 +158,11 @@ php artisan admin:install
 
 ## AI 协作开发
 
-规则本体是根目录 `AGENTS.md`（规则 0–5、派发阈值、项目硬约束）；编码细节在 `.ai/开发速查表.md`，角色模板在 `.ai/agents/`，流程技能在 `.ai/skills/`。
+规则本体是根目录 `AGENTS.md`（规则 0–5、派发阈值、项目硬约束）；编码细节在 `.ai/开发速查表.md`，角色模板在 `.ai/agents/`，Dcat 内置组件索引在 `.ai/dcat-admin-components.md`，流程技能在 `.ai/skills/`。
 
 支持 Cursor、Claude Code、Reasonix、OpenAI Codex、Copilot、Gemini CLI 等工具；`./sync_ai_config.sh` 把 `.ai/` 权威源映射到各工具发现路径（`.claude/`、`.github/`、`.agents/`、`.reasonix/`），新增技能或角色后重跑一次即可。
+
+**Laravel Boost（已安装，`laravel/boost` dev 依赖）**：只装了 MCP 服务器（`.mcp.json` + `boost.json`），未装通用指南（避免撑大 `AGENTS.md`）。Claude Code 等 MCP 客户端打开项目后自动获得 `search-docs`（Laravel 13 官方文档检索）、`database-schema` / `database-query`、`read-log-entries`、`last-error`、`record-rule` 等 9 个工具；非 MCP 环境可用 `php artisan boost:execute-tool '<工具类>' <base64-json>` 调用。升级用 `composer update laravel/boost` 或 `php artisan boost:update`。
 
 ---
 
