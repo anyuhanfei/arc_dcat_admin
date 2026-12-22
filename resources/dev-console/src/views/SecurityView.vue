@@ -1,17 +1,20 @@
 <script setup>
+import { computed } from 'vue';
 import { useRouter } from 'vue-router';
 import { showConfirmDialog, showToast } from 'vant';
 import { useAuthStore } from '@/stores/auth';
+import { SECURITY_GROUPS } from '@/config/security';
 
 const router = useRouter();
 const auth = useAuthStore();
 
-const items = [
-    { label: '修改密码', desc: '旧密码 + 新密码（一步验证版）', to: '/security/password', icon: 'lock', color: '#3b82f6', bg: '#eaf2ff', test: 'sec-password' },
-    { label: '换绑手机号', desc: '旧手机号 + 新手机号验证码', to: '/security/phone', icon: 'phone-o', color: '#10b981', bg: '#e7f8ef', test: 'sec-phone' },
-    { label: '换绑邮箱', desc: '旧邮箱 + 新邮箱验证码', to: '/security/email', icon: 'envelop-o', color: '#8b5cf6', bg: '#f3efff', test: 'sec-email' },
-    { label: '注销账号', desc: '不可恢复，需输入确认词', to: '/security/cancel', icon: 'warning-o', color: '#ef4444', bg: '#feeceb', test: 'sec-cancel' },
-];
+const GROUP_ICONS = {
+    password: { icon: 'lock', color: '#3b82f6', bg: '#eaf2ff' },
+    phone: { icon: 'phone-o', color: '#10b981', bg: '#e7f8ef' },
+    email: { icon: 'envelop-o', color: '#8b5cf6', bg: '#f3efff' },
+};
+
+const groups = computed(() => SECURITY_GROUPS);
 
 async function logout() {
     try {
@@ -28,10 +31,32 @@ async function logout() {
 <template>
     <div data-test="security">
         <div class="dc-page">
-            <van-cell-group inset>
-                <van-cell v-for="it in items" :key="it.label" :title="it.label" :label="it.desc" is-link :data-test="it.test" @click="router.push(it.to)">
+            <van-cell-group v-for="g in groups" :key="g.key" inset :title="g.title">
+                <van-cell
+                    v-for="it in g.items"
+                    :key="it.key"
+                    :title="it.label"
+                    :label="it.desc"
+                    is-link
+                    :data-test="'sec-' + g.key + '-' + it.key"
+                    :title-class="it.danger ? 'dc-danger-text' : ''"
+                    @click="router.push(`/security/${g.key}/${it.key}`)"
+                >
                     <template #icon>
-                        <span class="mine-cell-ico" :style="{ background: it.bg, color: it.color }"><van-icon :name="it.icon" /></span>
+                        <span class="mine-cell-ico" :style="{ background: GROUP_ICONS[g.key].bg, color: GROUP_ICONS[g.key].color }">
+                            <van-icon :name="GROUP_ICONS[g.key].icon" />
+                        </span>
+                    </template>
+                    <template #value>
+                        <span v-if="it.danger" class="dc-tag is-danger">不验证旧</span>
+                    </template>
+                </van-cell>
+            </van-cell-group>
+
+            <van-cell-group inset title="会话" style="margin-top: 12px">
+                <van-cell title="注销账号" label="不可恢复，需输入确认词" is-link data-test="sec-cancel" @click="router.push('/security/cancel')">
+                    <template #icon>
+                        <span class="mine-cell-ico" style="background: #feeceb; color: #ef4444"><van-icon name="warning-o" /></span>
                     </template>
                 </van-cell>
                 <van-cell title="退出登录" label="调用 /api/user/logout 并清除本地 token" is-link data-test="sec-logout" @click="logout">
@@ -40,7 +65,8 @@ async function logout() {
                     </template>
                 </van-cell>
             </van-cell-group>
-            <p class="dc-form-tip">改密的手机/邮箱验证码版、两步验证版（verify → change）、绑定新手机号/邮箱（不验证旧）等变体，在「服务 → 全部接口调试」里直接调用。</p>
+
+            <p class="dc-form-tip">每个条目对应后端一个真实接口：一步验证版一次请求完成，两步验证版第一步拿 verify_token、第二步提交，不验证旧方式只校验新手机号 / 新邮箱（页面会标红提示）。</p>
         </div>
     </div>
 </template>

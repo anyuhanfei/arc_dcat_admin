@@ -47,14 +47,18 @@ resources/dev-console/
 | `/messages`、`/messages/:id` | 消息 | 类型筛选、全部已读、分页、详情（需登录） |
 | `/services` | 服务 | 内容 / 帮助与设置 / 开发者工具分组入口 |
 | `/mine` | 我的 | 用户信息、我的服务、设置与关于、退出登录 |
-| `/login`、`/register`、`/forgot-password` | 登录 / 注册 / 找回密码 | 账号密码 + 手机/邮箱验证码 |
+| `/login` | 选择登录方式 | 列出全部登录方式：账号密码、手机验证码、邮箱验证码、微信小程序/公众号/App、Apple、易盾一键 |
+| `/login/:method` | 登录表单 | method：`password`/`phone`/`email`/`wechat-mini`/`wechat-mp`/`wechat-app`/`apple`/`yidun`；三方登录未绑手机时引导绑定（可跳过） |
+| `/register`、`/forgot-password` | 注册 / 找回密码 | 手机号与邮箱两种方式 |
 | `/articles`、`/articles/:id` | 资讯 | 分类 tab、分页、详情 |
 | `/notices`、`/notices/:id` | 公告 | 列表、详情 |
 | `/faq`、`/faq/:categoryId` | 常见问题 | 分类、问答折叠 |
 | `/agreements`、`/agreements/:id` | 协议与政策 | 列表、详情 |
 | `/feedback`、`/feedback/new`、`/feedback/:id` | 意见反馈 | 列表、提交（图片上传）、详情（需登录） |
 | `/profile/edit` | 编辑资料 | 头像上传 + 昵称/签名/性别/生日（需登录） |
-| `/security` 及 `/security/{password,phone,email,cancel}` | 账号安全 | 改密、换手机、换邮箱、注销（需登录） |
+| `/security` | 账号安全 | 列出改密、换绑手机号、换绑邮箱的全部版本（一步 / 两步 / 不验证旧方式）与注销、退出登录（需登录） |
+| `/security/:group/:method` | 安全方法表单 | 由 `src/config/security.js` 驱动：一步版单表单、两步版先 verify 拿 `verify_token` 再下一步、不验证版标红提示（需登录） |
+| `/security/cancel` | 注销账号 | 输入确认词「注销」（需登录） |
 | `/configs` | 系统配置 | `POST /api/sys/configs` |
 | `/docs` | 对接须知 | `GET /api/docs/introduction` |
 | `/app-version` | App 版本 | `latest` + `list` |

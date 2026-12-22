@@ -1484,3 +1484,17 @@ img {
     font-size: 12px !important;
     line-height: 1.6 !important;
 }
+
+.login-method-group {
+    margin: 14px 14px 0;
+}
+.dc-danger-text {
+    color: var(--dc-danger) !important;
+}
+[data-test="security"] .van-cell__title {
+    font-size: 14px;
+}
+[data-test="security"] .van-cell__label {
+    font-size: 12px;
+    line-height: 1.5;
+}

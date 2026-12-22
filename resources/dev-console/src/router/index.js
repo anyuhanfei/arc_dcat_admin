@@ -8,7 +8,8 @@ const routes = [
     { path: '/services', name: 'services', component: () => import('@/views/ServicesView.vue'), meta: { title: '服务', tab: 'services' } },
     { path: '/mine', name: 'mine', component: () => import('@/views/MineView.vue'), meta: { title: '我的', tab: 'mine', bare: true } },
 
-    { path: '/login', name: 'login', component: () => import('@/views/LoginView.vue'), meta: { title: '登录' } },
+    { path: '/login', name: 'login', component: () => import('@/views/LoginMethodsView.vue'), meta: { title: '选择登录方式' } },
+    { path: '/login/:method', name: 'login-method', component: () => import('@/views/LoginView.vue'), meta: { title: '登录' } },
     { path: '/register', name: 'register', component: () => import('@/views/RegisterView.vue'), meta: { title: '注册账号' } },
     { path: '/forgot-password', name: 'forgot', component: () => import('@/views/ForgotPasswordView.vue'), meta: { title: '找回密码' } },
 
@@ -27,10 +28,8 @@ const routes = [
 
     { path: '/profile/edit', name: 'profile-edit', component: () => import('@/views/ProfileEditView.vue'), meta: { title: '编辑资料', auth: true } },
     { path: '/security', name: 'security', component: () => import('@/views/SecurityView.vue'), meta: { title: '账号安全', auth: true } },
-    { path: '/security/password', name: 'security-password', component: () => import('@/views/ChangePasswordView.vue'), meta: { title: '修改密码', auth: true } },
-    { path: '/security/phone', name: 'security-phone', component: () => import('@/views/ChangePhoneView.vue'), meta: { title: '换绑手机号', auth: true } },
-    { path: '/security/email', name: 'security-email', component: () => import('@/views/ChangeEmailView.vue'), meta: { title: '换绑邮箱', auth: true } },
     { path: '/security/cancel', name: 'security-cancel', component: () => import('@/views/CancelAccountView.vue'), meta: { title: '注销账号', auth: true } },
+    { path: '/security/:group/:method', name: 'security-method', component: () => import('@/views/SecurityMethodView.vue'), meta: { title: '账号安全', auth: true } },
 
     { path: '/configs', name: 'configs', component: () => import('@/views/SystemConfigView.vue'), meta: { title: '系统配置' } },
     { path: '/docs', name: 'docs', component: () => import('@/views/DocsView.vue'), meta: { title: '对接须知' } },
