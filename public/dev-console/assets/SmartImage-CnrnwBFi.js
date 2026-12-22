@@ -1,0 +1,1 @@
+import{B as e,D as t,E as n,L as r,P as i}from"./index-B0jXAP6W.js";var a=[`src`],o={__name:`SmartImage`,props:{src:{type:String,default:``}},setup(o){let s=o,c=e(!1);return r(()=>s.src,()=>{c.value=!1}),(e,r)=>o.src&&!c.value?(i(),t(`img`,{key:0,src:o.src,class:`dc-img`,loading:`lazy`,alt:``,onError:r[0]||(r[0]=e=>c.value=!0)},null,40,a)):n(``,!0)}};export{o as t};
