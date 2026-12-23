@@ -92,7 +92,7 @@ class SysConfigsController extends AdminController
     {
         return Show::make($id, new SysConfigs(), function (Show $show) {
             $show->field('id', admin_trans_field('id'));
-            $show->field('category_id', admin_trans_field('category_id'))->display(function ($v) {
+            $show->field('category_id', admin_trans_field('category_id'))->as(function ($v) {
                 static $names = null;
                 if ($names === null) {
                     $names = SysConfigCategories::query()->pluck('name', 'id');
@@ -102,7 +102,7 @@ class SysConfigsController extends AdminController
             $show->field('key', admin_trans_field('key'));
             $show->field('name', admin_trans_field('name'));
             $show->field('type', admin_trans_field('type'))->using(ConfigType::options());
-            $show->field('options', admin_trans_field('options'))->display(function ($v) {
+            $show->field('options', admin_trans_field('options'))->as(function ($v) {
                 return $v ? json_encode($v, JSON_UNESCAPED_UNICODE) : '';
             });
             $show->field('allowed_extensions', admin_trans_field('allowed_extensions'));

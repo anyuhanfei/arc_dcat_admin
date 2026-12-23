@@ -61,14 +61,16 @@ class SysFaqQuestionsController extends AdminController
     protected function detail($id)
     {
         return Show::make($id, new SysFaqQuestions(), function (Show $show) {
-            $show->field('id');
-            $show->field('category_id');
-            $show->field('question');
-            $show->field('answer');
-            $show->field('sort');
-            $show->field('is_show');
-            $show->field('created_at');
-            $show->field('updated_at');
+            $show->field('id', admin_trans_field('id'));
+            $show->field('category_id', admin_trans_field('category_id'))->as(function ($v) {
+                return SysFaqCategories::query()->whereKey($v)->value('name') ?? $v;
+            });
+            $show->field('question', admin_trans_field('question'));
+            $show->field('answer', admin_trans_field('answer'));
+            $show->field('sort', admin_trans_field('sort'));
+            $show->field('is_show', admin_trans_field('is_show'))->using(__('sys-faq-questions.enums.is_show'));
+            $show->field('created_at', admin_trans_field('created_at'));
+            $show->field('updated_at', admin_trans_field('updated_at'));
         });
     }
 
@@ -84,7 +86,7 @@ class SysFaqQuestionsController extends AdminController
             $form->select('category_id', admin_trans_field('category_id'))->options(SysFaqCategories::query()->orderBy('sort')->pluck('name', 'id'))->required();
             $form->text('question', admin_trans_field('question'))->required();
             $form->textarea('answer', admin_trans_field('answer'))->rows(5);
-            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-faq-questions.enums.is_show'))->default(1);
+            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-faq-questions.enums.is_show'))->customFormat(fn ($v) => (int) $v)->default(1);
         });
     }
 }

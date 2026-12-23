@@ -30,7 +30,7 @@ if (!window.__recall_message_bound) {
     window.__recall_message_bound = true;
     $(document).on('click', '[data-action="recall-message"]', function () {
         var url = $(this).data('url');
-        Dcat.confirm('确认撤回该消息？撤回后用户端将不再显示。', function () {
+        Dcat.confirm('确认撤回该消息？撤回后用户端将不再显示。', '', function () {
             $.ajax({
                 url: url,
                 type: 'PUT',

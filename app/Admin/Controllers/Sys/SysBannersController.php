@@ -55,15 +55,28 @@ class SysBannersController extends AdminController
      */
     protected function detail($id)
     {
-        return Show::make($id, new SysBanners(), function (Show $show) use ($id) {
-            $banner = \App\Models\Sys\SysBanners::find($id);
+        $positionOptions = $this->positionOptions();
+        $linkTypeOptions = $this->linkTypeOptions();
+        $banner = \App\Models\Sys\SysBanners::find($id);
 
+        return Show::make($id, new SysBanners(), function (Show $show) use ($banner, $positionOptions, $linkTypeOptions) {
             $show->field('id', admin_trans_field('id'));
-            $show->field('position', admin_trans_field('position'))->as(fn ($v) => $this->positionName($v));
+            $show->field('position', admin_trans_field('position'))->as(fn ($v) => $positionOptions[$v] ?? $v);
             $show->field('image', admin_trans_field('image'))->image();
-            $show->field('link_type', admin_trans_field('link_type'))->as(fn ($v) => $this->linkTypeName($v));
+            $show->field('link_type', admin_trans_field('link_type'))->as(fn ($v) => $linkTypeOptions[$v] ?? $v);
             $show->field('link_value', admin_trans_field('link_value'))->as(function ($v) use ($banner) {
-                return $this->linkValueText($banner->link_type ?? null, $v);
+                if ($v === null || $v === '') {
+                    return '-';
+                }
+                $type = $banner->link_type ?? null;
+                if ($type === 'article') {
+                    return \App\Models\Sys\SysArticles::query()->find($v)?->title ?? $v;
+                }
+                if ($type === 'internal') {
+                    return config('business.banner.internal_links.'.$v.'.name.'.app()->getLocale(), $v);
+                }
+
+                return $v;
             });
             $show->field('is_show', admin_trans_field('is_show'))->using(__('sys-banners.enums.is_show'));
             $show->field('updated_at', admin_trans_field('updated_at'));
@@ -105,7 +118,7 @@ class SysBannersController extends AdminController
 
             $form->ignore(['link_url', 'link_internal', 'link_article']);
 
-            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-banners.enums.is_show'))->default(1);
+            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-banners.enums.is_show'))->customFormat(fn ($v) => (int) $v)->default(1);
 
             // 合并 link_value（link_url 等已 ignore，需从原始请求读取；link_value 可能为 null，用数组分支注入）
             $form->saving(function (Form $form) {

@@ -64,7 +64,7 @@ class SysArticleCategoriesController extends AdminController
             $form->display('id');
             $form->text('name', admin_trans_field('name'))->required();
             $form->adminImage('image', admin_trans_field('image'));
-            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-article-categories.enums.is_show'))->default(1);
+            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-article-categories.enums.is_show'))->customFormat(fn ($v) => (int) $v)->default(1);
         });
     }
 }

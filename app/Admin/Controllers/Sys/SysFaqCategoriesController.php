@@ -42,12 +42,12 @@ class SysFaqCategoriesController extends AdminController
     protected function detail($id)
     {
         return Show::make($id, new SysFaqCategories(), function (Show $show) {
-            $show->field('id');
-            $show->field('name');
-            $show->field('sort');
-            $show->field('is_show');
-            $show->field('created_at');
-            $show->field('updated_at');
+            $show->field('id', admin_trans_field('id'));
+            $show->field('name', admin_trans_field('name'));
+            $show->field('sort', admin_trans_field('sort'));
+            $show->field('is_show', admin_trans_field('is_show'))->using(__('sys-faq-categories.enums.is_show'));
+            $show->field('created_at', admin_trans_field('created_at'));
+            $show->field('updated_at', admin_trans_field('updated_at'));
         });
     }
 
@@ -61,7 +61,7 @@ class SysFaqCategoriesController extends AdminController
         return Form::make(new SysFaqCategories(), function (Form $form) {
             $form->display('id');
             $form->text('name', admin_trans_field('name'))->required();
-            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-faq-categories.enums.is_show'))->default(1);
+            $form->radio('is_show', admin_trans_field('is_show'))->options(__('sys-faq-categories.enums.is_show'))->customFormat(fn ($v) => (int) $v)->default(1);
         });
     }
 }
