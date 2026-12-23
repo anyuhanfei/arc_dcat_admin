@@ -6,8 +6,10 @@ return [
         'category_id' => 'Category',
         'question'    => 'Question',
         'answer'      => 'Answer',
+        'sort'        => 'Sort',
         'is_show'     => 'Status',
         'created_at'  => 'Created At',
+        'updated_at'  => 'Updated At',
     ],
     'buttons' => [
         'category_manage'       => 'Manage Categories',

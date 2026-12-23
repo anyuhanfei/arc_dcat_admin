@@ -6,8 +6,10 @@ return [
         'category_id' => '分类',
         'question'    => '问题',
         'answer'      => '答案',
+        'sort'        => '排序',
         'is_show'     => '状态',
         'created_at'  => '创建时间',
+        'updated_at'  => '更新时间',
     ],
     'buttons' => [
         'category_manage'       => '分类管理',
