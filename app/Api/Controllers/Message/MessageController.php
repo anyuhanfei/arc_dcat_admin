@@ -125,7 +125,7 @@ class MessageController extends \Illuminate\Routing\Controller
             $userId,
             $request->integer('page', 1),
             $request->integer('pagesize', 15),
-            $request->has('type') ? $request->integer('type') : null
+            $request->filled('type') ? $request->integer('type') : null
         );
 
         $data = [
@@ -219,7 +219,7 @@ class MessageController extends \Illuminate\Routing\Controller
     public function readAll(MessageReadAllRequest $request): JsonResponse
     {
         $userId = auth('sanctum')->user()->id;
-        $type = $request->has('type') ? $request->integer('type') : null;
+        $type = $request->filled('type') ? $request->integer('type') : null;
 
         $this->service->readAll($userId, $type);
 

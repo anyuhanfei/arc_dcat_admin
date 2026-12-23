@@ -18,6 +18,7 @@ const steps = computed(() => method.value?.steps || []);
 const stepIndex = ref(0);
 const step = computed(() => steps.value[stepIndex.value] || null);
 const fields = computed(() => step.value?.fields || []);
+const endpoint = computed(() => step.value?.endpoint || method.value?.endpoint || '');
 const isLast = computed(() => stepIndex.value === steps.value.length - 1);
 
 const form = reactive({});
@@ -86,7 +87,7 @@ async function submit() {
     });
     submitting.value = true;
     try {
-        const res = await api.post(step.value.endpoint, payload);
+        const res = await api.post(endpoint.value, payload);
         if (isLast.value) {
             showToast(res.msg && res.msg !== 'success' ? res.msg : '操作成功');
             auth.fetchUser(true).catch(() => {});
@@ -123,7 +124,7 @@ async function submit() {
                 </div>
                 <p style="margin: 8px 0 0; font-size: 12px; color: #667085; line-height: 1.6">{{ method.desc }}</p>
                 <p style="margin: 6px 0 0; font-size: 12px; color: #98a2b3; line-height: 1.6">
-                    接口：<code class="dc-kv-key">{{ step.endpoint }}</code>
+                    接口：<code class="dc-kv-key">{{ endpoint }}</code>
                 </p>
             </div>
 

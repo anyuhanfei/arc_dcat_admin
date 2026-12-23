@@ -1613,6 +1613,10 @@ img {
     font-weight: 700;
     color: var(--dc-text);
 }
+.dc-tag.is-ok {
+    background: #ecfdf3;
+    color: #067647;
+}
 .dc-tag.is-danger {
     background: #feeceb;
     color: #b42318;
