@@ -30,6 +30,16 @@ class PasswordService
             throwBusinessException('账号已被禁用');
         }
 
+        return $this->issueToken($user);
+    }
+
+    /**
+     * 为用户签发 Sanctum 登录凭证
+     *
+     * @return array{token: string, user: User}
+     */
+    protected function issueToken(User $user): array
+    {
         $plainTextToken = $user->createToken('api')->plainTextToken;
         $token = explode('|', $plainTextToken, 2)[1] ?? $plainTextToken;
 
@@ -41,8 +51,10 @@ class PasswordService
 
     /**
      * 手机号注册（账号密码 + 手机验证码）
+     *
+     * @return array{token: string, user: User}
      */
-    public function registerByPhone(string $account, string $password, string $phone, string $code): User
+    public function registerByPhone(string $account, string $password, string $phone, string $code): array
     {
         if ($this->repository->findByPhone($phone)) {
             throwBusinessException('该手机号已注册');
@@ -66,13 +78,15 @@ class PasswordService
         // 注册成功，销毁验证码缓存防止重放
         Sms::make()->destroyCode($phone);
 
-        return $user;
+        return $this->issueToken($user);
     }
 
     /**
      * 邮箱注册（账号密码 + 邮箱验证码）
+     *
+     * @return array{token: string, user: User}
      */
-    public function registerByEmail(string $account, string $password, string $email, string $code): User
+    public function registerByEmail(string $account, string $password, string $email, string $code): array
     {
         if ($this->repository->findByEmail($email)) {
             throwBusinessException('该邮箱已注册');
@@ -96,6 +110,6 @@ class PasswordService
         // 注册成功，销毁验证码缓存防止重放
         (new \App\Integrations\Email\Email)->destroyCode($email);
 
-        return $user;
+        return $this->issueToken($user);
     }
 }

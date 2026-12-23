@@ -69,8 +69,8 @@ Route::middleware('auth:sanctum')->group(function () {
     // 系统消息相关（需登录）
     Route::post('messages/unread-count', [\App\Api\Controllers\Message\MessageController::class, 'unreadCount']);
     Route::post('messages', [\App\Api\Controllers\Message\MessageController::class, 'index']);
-    Route::post('messages/{id}', [\App\Api\Controllers\Message\MessageController::class, 'show']);
     Route::post('messages/read-all', [\App\Api\Controllers\Message\MessageController::class, 'readAll']);
+    Route::post('messages/{id}', [\App\Api\Controllers\Message\MessageController::class, 'show'])->whereNumber('id');
     Route::post('user/info', [\App\Api\Controllers\User\UserController::class, 'info']);
     Route::post('user/update', [\App\Api\Controllers\User\UserController::class, 'update']);
     Route::post('user/logout', [\App\Api\Controllers\User\UserController::class, 'logout']);

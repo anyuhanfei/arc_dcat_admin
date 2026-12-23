@@ -22,7 +22,7 @@ const error = ref('');
 async function fetchUnread() {
     try {
         const payload = await api.post('/api/messages/unread-count', {});
-        unread.value = Number(payload.data?.count ?? payload.data ?? 0) || 0;
+        unread.value = Number(payload.data?.total ?? 0) || 0;
     } catch (e) {
         /* 忽略未读统计失败 */
     }
@@ -37,7 +37,9 @@ async function load(reset = false) {
     }
     loading.value = true;
     try {
-        const payload = await api.post('/api/messages', { page: page.value, pagesize: 10, type: type.value });
+        const body = { page: page.value, pagesize: 10 };
+        if (type.value !== '') body.type = Number(type.value);
+        const payload = await api.post('/api/messages', body);
         const data = payload.data || {};
         list.value = reset || page.value === 1 ? data.datas || [] : [...list.value, ...(data.datas || [])];
         lastPage.value = Number(data.lastPage) || 1;
@@ -64,7 +66,7 @@ function switchType(v) {
 
 async function readAll() {
     try {
-        await api.post('/api/messages/read-all', { type: type.value });
+        await api.post('/api/messages/read-all', type.value !== '' ? { type: Number(type.value) } : {});
         showToast('已全部标记已读');
         load(true);
         fetchUnread();

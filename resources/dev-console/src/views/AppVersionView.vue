@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, ref } from 'vue';
+import { computed, onMounted, ref } from 'vue';
 import { showToast } from 'vant';
 import { api } from '@/api';
 import LoadError from '@/components/LoadError.vue';
@@ -7,8 +7,8 @@ import EmptyState from '@/components/EmptyState.vue';
 import { pretty } from '@/utils/format';
 
 const APP_KEYS = [
-    { label: '用户端 user', value: 'user' },
-    { label: '员工端 staff', value: 'staff' },
+    { label: '用户端 user', text: '用户端 user', value: 'user' },
+    { label: '员工端 staff', text: '员工端 staff', value: 'staff' },
 ];
 
 const showKey = ref(false);
@@ -17,6 +17,10 @@ const versionCode = ref(100);
 const latestLoading = ref(false);
 const latestError = ref('');
 const latest = ref(null);
+const hasUpdate = computed(() => {
+    if (!latest.value) return false;
+    return Number(latest.value.version_code || 0) > Number(versionCode.value || 0);
+});
 
 const listLoading = ref(false);
 const listError = ref('');
@@ -89,16 +93,14 @@ onMounted(queryAll);
             <div v-else class="dc-card" style="padding: 14px" data-test="version-latest">
                 <div class="dc-version-name">{{ latest.version || latest.version_name || latest.version_code || '未命名版本' }}</div>
                 <div class="dc-item-meta" style="margin-top: 6px">
-                    <span class="dc-tag" :class="{ 'is-danger': latest.is_force || latest.force_update }">{{ latest.is_force || latest.force_update ? '强制更新' : '可选更新' }}</span>
+                    <span class="dc-tag" :class="{ 'is-danger': hasUpdate && (latest.is_force || latest.force_update), 'is-ok': !hasUpdate }">{{ !hasUpdate ? '已是最新版本' : (latest.is_force || latest.force_update ? '强制更新' : '可选更新') }}</span>
                     <span v-if="latest.app_key">app_key：{{ latest.app_key }}</span>
                     <span v-if="latest.version_code !== undefined">version_code：{{ latest.version_code }}</span>
                 </div>
                 <div v-if="latest.download_url" style="margin-top: 10px; font-size: 12px; word-break: break-all; color: #667085">
                     下载地址：<a :href="latest.download_url" target="_blank" rel="noopener" class="dc-link">{{ latest.download_url }}</a>
                 </div>
-                <div v-if="latest.content || latest.description" style="margin-top: 10px; white-space: pre-wrap; line-height: 1.7; font-size: 13px">
-                    {{ latest.content || latest.description }}
-                </div>
+                <div v-if="latest.content || latest.description" class="dc-rich-text" style="margin-top: 10px; line-height: 1.7; font-size: 13px" v-html="latest.content || latest.description"></div>
                 <details class="dc-raw" style="margin: 10px 0 0">
                     <summary class="dc-link">查看原始返回</summary>
                     <pre>{{ pretty(latest) }}</pre>
@@ -117,7 +119,7 @@ onMounted(queryAll);
                         <span v-if="v.is_force !== undefined || v.force_update !== undefined">{{ v.is_force || v.force_update ? '强制更新' : '可选更新' }}</span>
                         <span v-if="v.created_at">{{ v.created_at }}</span>
                     </div>
-                    <div v-if="v.content || v.description" style="margin-top: 6px; font-size: 13px; line-height: 1.6">{{ v.content || v.description }}</div>
+                    <div v-if="v.content || v.description" class="dc-rich-text" style="margin-top: 6px; font-size: 13px; line-height: 1.6" v-html="v.content || v.description"></div>
                     <div v-if="v.download_url" style="margin-top: 6px; font-size: 12px; word-break: break-all; color: #667085">
                         <a :href="v.download_url" target="_blank" rel="noopener" class="dc-link">{{ v.download_url }}</a>
                     </div>

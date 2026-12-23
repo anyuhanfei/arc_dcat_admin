@@ -23,7 +23,20 @@ class FeedbackSubmitRequest extends FormRequest
             'title'         => ['required', 'string', 'max:200'],
             'content'       => ['required', 'string'],
             'images'        => ['nullable', 'array', 'max:9'],
-            'images.*'      => ['string', 'url'],
+            'images.*'      => [
+                'string',
+                'max:500',
+                function (string $attribute, mixed $value, \Closure $fail) {
+                    if (! is_string($value)) {
+                        return;
+                    }
+                    $isUrl = filter_var($value, FILTER_VALIDATE_URL) !== false;
+                    $isRelativePath = preg_match('#^/?[A-Za-z0-9_\-./]+$#', $value) === 1 && ! str_contains($value, '..');
+                    if (! $isUrl && ! $isRelativePath) {
+                        $fail('图片地址格式不正确');
+                    }
+                },
+            ],
             'contact_name'  => ['required', 'string', 'max:50'],
             'contact_phone' => ['required', 'string', 'regex:/^1[3-9]\d{9}$/'],
         ];
