@@ -116,7 +116,7 @@ class MessageController extends AdminController
             $show->field('image', admin_trans_field('image'))->unescape()->as(function ($v) {
                 return $v ? '<img src="'.e(full_url($v)).'" style="height:80px;border-radius:4px;">' : '-';
             });
-            $show->field('content', admin_trans_field('content'));
+            $show->field('content', admin_trans_field('content'))->unescape();
             $show->field('target_type', admin_trans_field('target_type'))->using(MessageTargetType::options());
             $show->field('status', admin_trans_field('status'))->using(MessageStatus::options());
             $show->field('is_system_generated', admin_trans_field('is_system_generated'))->using([0 => '否', 1 => '是']);

@@ -59,7 +59,6 @@ class SysConfigCategoriesController extends AdminController
         return Form::make(new SysConfigCategories(), function (Form $form) {
             $form->display('id');
             $form->text('name', admin_trans_field('name'))->required();
-            admin_form_number_field($form->number('sort', admin_trans_field('sort')), '1')->default(0);
         });
     }
 

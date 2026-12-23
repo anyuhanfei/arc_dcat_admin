@@ -16,6 +16,8 @@ use Symfony\Component\HttpFoundation\File\UploadedFile;
  */
 class AdminFile extends File
 {
+    protected $view = 'admin::form.file';
+
     /**
      * autoUpload 独立上传落盘：本地走 Dcat 默认 disk，开云时走自研云驱动.
      */

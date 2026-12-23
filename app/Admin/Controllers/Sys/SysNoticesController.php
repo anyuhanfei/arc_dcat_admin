@@ -58,9 +58,7 @@ class SysNoticesController extends AdminController
             $show->field('title', admin_trans_field('title'));
             $show->field('image', admin_trans_field('image'))->image();
             $show->field('content', admin_trans_field('content'))->unescape();
-            $show->field('status', admin_trans_field('status'))->display(function ($v) {
-                return $v instanceof \App\Enums\PublishStatus ? $v->value : $v;
-            })->using(__('sys-notices.enums.status'));
+            $show->field('status', admin_trans_field('status'))->using(__('sys-notices.enums.status'));
             $show->field('created_at', admin_trans_field('created_at'));
             $show->field('updated_at', admin_trans_field('updated_at'));
         });

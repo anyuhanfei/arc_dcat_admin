@@ -87,7 +87,7 @@ class FeedbackController extends AdminController
     {
         return Show::make($id, new Feedback(), function (Show $show) {
             $show->field('id', admin_trans_field('id'));
-            $show->field('user_id', admin_trans_field('user_id'))->display(function ($v) {
+            $show->field('user_id', admin_trans_field('user_id'))->unescape()->as(function ($v) {
                 $user = Users::find($v);
                 return $user ? admin_user_card($user) : '已注销';
             });
@@ -105,10 +105,8 @@ class FeedbackController extends AdminController
             });
             $show->field('contact_name', admin_trans_field('contact_name'));
             $show->field('contact_phone', admin_trans_field('contact_phone'));
-            $show->field('status', admin_trans_field('status'))->display(function ($v) {
-                return $v instanceof FeedbackStatus ? $v->value : $v;
-            })->using(FeedbackStatus::options());
-            $show->field('handler_id', admin_trans_field('handler_id'))->display(function ($v) {
+            $show->field('status', admin_trans_field('status'))->using(FeedbackStatus::options());
+            $show->field('handler_id', admin_trans_field('handler_id'))->as(function ($v) {
                 if (! $v) {
                     return '-';
                 }

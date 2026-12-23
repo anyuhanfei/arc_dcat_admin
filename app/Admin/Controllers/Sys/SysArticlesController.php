@@ -81,7 +81,7 @@ class SysArticlesController extends AdminController
     {
         return Show::make($id, new SysArticles(), function (Show $show) {
             $show->field('id', admin_trans_field('id'));
-            $show->field('category_id', admin_trans_field('category_id'))->display(function ($v) {
+            $show->field('category_id', admin_trans_field('category_id'))->as(function ($v) {
                 static $names = null;
                 if ($names === null) {
                     $names = SysArticleCategories::query()->pluck('name', 'id');
@@ -94,9 +94,7 @@ class SysArticlesController extends AdminController
             $show->field('summary', admin_trans_field('summary'));
             $show->field('keywords', admin_trans_field('keywords'));
             $show->field('content', admin_trans_field('content'))->unescape();
-            $show->field('status', admin_trans_field('status'))->display(function ($v) {
-                return $v instanceof \App\Enums\PublishStatus ? $v->value : $v;
-            })->using(__('sys-articles.enums.status'));
+            $show->field('status', admin_trans_field('status'))->using(__('sys-articles.enums.status'));
             $show->field('created_at', admin_trans_field('created_at'));
             $show->field('updated_at', admin_trans_field('updated_at'));
         });
