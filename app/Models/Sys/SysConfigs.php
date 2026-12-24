@@ -2,14 +2,13 @@
 
 namespace App\Models\Sys;
 
-use App\Enums\ConfigType;
 use Dcat\Admin\Traits\HasDateTimeFormatter;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SysConfigs extends Model
 {
-	use HasDateTimeFormatter;
+    use HasDateTimeFormatter;
 
     protected $table = 'sys_configs';
 
@@ -26,13 +25,16 @@ class SysConfigs extends Model
         'sort',
     ];
 
-    protected $casts = [
-        'options'    => 'array',
-        'is_editable' => 'integer',
-        'sort'       => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'options' => 'array',
+            'is_editable' => 'integer',
+            'sort' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
+    }
 
     /**
      * 所属配置分类

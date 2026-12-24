@@ -10,22 +10,25 @@ use Spatie\EloquentSortable\SortableTrait;
 
 class SysConfigCategories extends Model implements Sortable
 {
-	use HasDateTimeFormatter;
-	use SortableTrait;
+    use HasDateTimeFormatter;
+    use SortableTrait;
 
     protected $table = 'sys_config_categories';
 
     protected $fillable = ['name', 'sort'];
 
-    protected $casts = [
-        'sort'       => 'integer',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'sort' => 'integer',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
+    }
 
     // 拖拽排序：新建时自动分配排序值，无需手动输入
     public $sortable = [
-        'order_column_name'  => 'sort',
+        'order_column_name' => 'sort',
         'sort_when_creating' => true,
     ];
 

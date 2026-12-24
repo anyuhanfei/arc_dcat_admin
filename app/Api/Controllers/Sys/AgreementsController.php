@@ -7,6 +7,7 @@ use App\Api\Requests\Sys\AgreementsShowRequest;
 use App\Api\Resources\Sys\AgreementsResource;
 use App\Api\Services\Sys\AgreementsService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
 #[
@@ -16,19 +17,19 @@ use OpenApi\Attributes as OA;
         description: '后台管理系统的 API 接口文档',
     ),
     OA\Server(
-        url: '/api',
+        url: '/',
         description: '本地环境（自动适配当前域名）',
     ),
     OA\Server(
-        url: 'https://test.example.com/api',
+        url: 'https://test.example.com',
         description: '测试环境',
     ),
     OA\Server(
-        url: 'https://example.com/api',
+        url: 'https://example.com',
         description: '正式环境',
     ),
 ]
-class AgreementsController extends \Illuminate\Routing\Controller
+class AgreementsController extends Controller
 {
     public function __construct(
         protected AgreementsService $service,

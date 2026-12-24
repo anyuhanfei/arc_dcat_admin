@@ -14,10 +14,13 @@ class UserMessageRead extends Model
 
     protected $fillable = ['message_id', 'user_id', 'is_read', 'read_at'];
 
-    protected $casts = [
-        'is_read' => 'integer',
-        'read_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'is_read' => 'integer',
+            'read_at' => 'datetime',
+        ];
+    }
 
     /**
      * 所属消息

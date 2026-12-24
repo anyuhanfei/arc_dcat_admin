@@ -31,11 +31,14 @@ class SysAppVersions extends Model
         'is_show',
     ];
 
-    protected $casts = [
-        'version_code' => 'integer',
-        'force_update' => 'boolean',
-        'is_show' => 'boolean',
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'version_code' => 'integer',
+            'force_update' => 'boolean',
+            'is_show' => 'boolean',
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
+    }
 }
