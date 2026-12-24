@@ -8,15 +8,18 @@ use Illuminate\Database\Eloquent\Model;
 
 class SysNotices extends Model
 {
-	use HasDateTimeFormatter;
+    use HasDateTimeFormatter;
 
     protected $table = 'sys_notices';
 
     protected $fillable = ['title', 'image', 'content', 'status'];
 
-    protected $casts = [
-        'status' => PublishStatus::class,
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'status' => PublishStatus::class,
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
+    }
 }

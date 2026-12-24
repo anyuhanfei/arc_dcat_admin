@@ -17,12 +17,15 @@ class UserMessage extends Model
 
     protected $fillable = ['type', 'title', 'image', 'content', 'target_type', 'status', 'is_system_generated', 'relation_type', 'relation_id', 'relation_user_id'];
 
-    protected $casts = [
-        'type'                => MessageType::class,
-        'target_type'         => MessageTargetType::class,
-        'status'              => MessageStatus::class,
-        'is_system_generated' => 'integer',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'type' => MessageType::class,
+            'target_type' => MessageTargetType::class,
+            'status' => MessageStatus::class,
+            'is_system_generated' => 'integer',
+        ];
+    }
 
     /**
      * 消息已读记录

@@ -10,18 +10,21 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class SysArticles extends Model
 {
-	use HasDateTimeFormatter;
-	use SoftDeletes;
+    use HasDateTimeFormatter;
+    use SoftDeletes;
 
     protected $table = 'sys_articles';
 
     protected $fillable = ['category_id', 'title', 'author', 'image', 'summary', 'keywords', 'content', 'status'];
 
-    protected $casts = [
-        'status' => PublishStatus::class,
-        'created_at' => 'datetime',
-        'updated_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'status' => PublishStatus::class,
+            'created_at' => 'datetime',
+            'updated_at' => 'datetime',
+        ];
+    }
 
     /**
      * 所属文章分类

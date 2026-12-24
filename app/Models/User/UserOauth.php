@@ -2,12 +2,13 @@
 
 namespace App\Models\User;
 
+use App\Models\User;
 use Dcat\Admin\Traits\HasDateTimeFormatter;
 use Illuminate\Database\Eloquent\Model;
 
 class UserOauth extends Model
 {
-	use HasDateTimeFormatter;
+    use HasDateTimeFormatter;
 
     protected $table = 'user_oauths';
 
@@ -15,15 +16,18 @@ class UserOauth extends Model
 
     protected $hidden = ['session_key'];
 
-    protected $casts = [
-        'raw' => 'array',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'raw' => 'array',
+        ];
+    }
 
     /**
      * 所属用户
      */
     public function user()
     {
-        return $this->belongsTo(\App\Models\User::class);
+        return $this->belongsTo(User::class);
     }
 }
