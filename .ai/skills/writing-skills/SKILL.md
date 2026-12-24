@@ -14,12 +14,9 @@ description: TDD 应用于 Skill 文档编写
 
 | 字段 | 必填 | 说明 |
 |------|------|------|
-| `name` | ✅ | 技能标识符（kebab-case，如 `writing-skills`），注册/安装以它为准 |
-| `description` | ✅ | **一行**简介，≤120 字。未来会话靠它决定是否调用本技能，须写明「何时用、解决什么」 |
-| `scope` | ❌ | `project`（默认，仅当前仓库可用）或 `global`（所有项目可用） |
-| `runAs` | ❌ | `inline`（默认，直接读取执行）或 `subagent`（在独立子 Agent 中执行） |
-| `allowedTools` | ❌ | 仅 `runAs: subagent` 时有效：子 Agent 可用的工具白名单 |
-| `model` / `effort` | ❌ | 指定执行子 Agent 的模型与推理强度（仅 `runAs: subagent` 时有意义） |
+| `name` | ✅ | 技能标识符（kebab-case，如 `writing-skills`），通用必填 |
+| `description` | ✅ | **一行**简介，≤120 字，通用必填。未来会话靠它决定是否调用本技能，须写明「何时用、解决什么」 |
+| `scope` / `runAs` / `allowedTools` / `model` / `effort` | ❌ | 仅特定工具支持的可选扩展字段（非所有 Agent 工具通用），仅在明确目标工具支持时填写 |
 
 `description` 写作要点：写明**触发场景 + 产出**，如「编码前根据场景查阅对应 Agent 的代码模板」优于「编码索引」。已有技能保留原 description，不随意改动（可能影响调用方匹配）。
 

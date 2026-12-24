@@ -68,7 +68,7 @@ public function up(): void
 
 ## 枚举字段（强制）
 
-固定状态/类型一律：**数据库 `tinyInteger`（或 string）+ PHP enum 类 + Model `$casts`**，禁止 `$table->enum()`，禁止 const + STATUS_MAP。
+固定状态/类型一律：**数据库 `tinyInteger`（或 string）+ PHP enum 类 + Model `casts()`**，禁止 `$table->enum()`，禁止 const + STATUS_MAP。
 
 ```php
 enum PublishStatus: int
@@ -100,11 +100,14 @@ class SysArticles extends Model
 
     protected $fillable = ['title', 'content', 'status'];
 
-    protected $casts = [
-        'status'     => PublishStatus::class,  // 枚举类
-        'extra'      => 'array',
-        'created_at' => 'datetime',
-    ];
+    protected function casts(): array
+    {
+        return [
+            'status'     => PublishStatus::class,  // 枚举类
+            'extra'      => 'array',
+            'created_at' => 'datetime',
+        ];
+    }
 
     public function category(): BelongsTo
     {
@@ -125,6 +128,7 @@ class SysArticles extends Model
 3. 改表必须 `Schema::hasColumn` 幂等保护，`down()` 可回滚。
 4. 表结构变了，同一次任务里必须同步更新 Model。
 5. Seeder 用 Model 写入，不写裸 SQL；建完在 `DatabaseSeeder` 注册。
-6. Model 必须有 `$fillable` 和 `$casts`，禁止裸 Model、禁止 `unguarded()`。
-7. 状态/类型字段必须配 `app/Enums/` 的 enum 类，Model `$casts` 声明。
+6. Model 必须有 `$fillable` 和 `casts()`（Laravel 13 规范，不新增 `protected $casts`），禁止裸 Model、禁止 `unguarded()`。
+7. 状态/类型字段必须配 `app/Enums/` 的 enum 类，Model `casts()` 声明。
 8. 有状态流转的模块，流转规则放 Model 方法或 `app/Actions/`，前后台共用，不在 Controller 各写一套。
+9. **`User` 主键非自增**（`app/Models/User.php`：`public $incrementing = false;`），Seeder/测试造用户数据时必须显式传入 `id`。

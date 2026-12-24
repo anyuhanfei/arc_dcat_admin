@@ -158,7 +158,7 @@ php artisan admin:install
 
 ## AI 协作开发
 
-规则本体是根目录 `AGENTS.md`（规则 0–5、派发阈值、项目硬约束）；编码细节在 `.ai/开发速查表.md`，角色模板在 `.ai/agents/`，Dcat 内置组件索引在 `.ai/dcat-admin-components.md`，流程技能在 `.ai/skills/`。
+规则本体是根目录 `AGENTS.md`（规则 0–8、派发阈值、项目硬约束）；编码细节在 `.ai/开发速查表.md`，角色模板在 `.ai/agents/`，Dcat 内置组件索引在 `.ai/dcat-admin-components.md`，流程技能在 `.ai/skills/`。
 
 支持 Cursor、Claude Code、Reasonix、OpenAI Codex、Copilot、Gemini CLI 等工具；`./sync_ai_config.sh` 把 `.ai/` 权威源映射到各工具发现路径（`.claude/`、`.github/`、`.agents/`、`.reasonix/`），新增技能或角色后重跑一次即可。
 
