@@ -15,7 +15,7 @@
 
 ## 骨架
 
-Controller（Swagger 注解必须有；`path` 含 `/api` 前缀，路由注册不带）：
+Controller（Swagger 注解必须完整；`path` 含 `/api` 前缀、路由注册不带，`OA\Server` 的 `url` 不带 `/api` 以免拼出 `/api/api/...`）：
 
 ```php
 class {功能}Controller extends Controller
@@ -44,20 +44,16 @@ class {功能}Controller extends Controller
 }
 ```
 
-Service（分页统一走全局函数）：
+Service（分页返回 `LengthAwarePaginator`，由 Controller 手动组装分页结构）：
 
 ```php
 class {功能}Service
 {
     public function __construct(protected {功能}Repository $repository) {}
 
-    public function list(int $page, int $pagesize): array
+    public function list(int $page, int $pagesize): LengthAwarePaginator
     {
-        return format_paginated_datas(
-            $this->repository->paginate($page, $pagesize),
-            ['*'],
-            fn ($item) => ['id' => $item->id, 'title' => $item->title],
-        );
+        return $this->repository->paginate($page, $pagesize);
     }
 
     public function detail(int $id): {模型}
@@ -114,18 +110,18 @@ Route::middleware('auth:sanctum')->post('user/profile', [ProfileController::clas
 
 ## 硬性 10 条
 
-1. 全部 POST + JSON body，参数一律 `$request->input('key')`，禁止路由参数绑定。
+1. **新接口**一律 POST + JSON body，参数用 `$request->input('key')`，禁止新增路由参数绑定（既有接口如 `GET docs/introduction`、`POST messages/{id}` 不擅自破坏契约）。
 2. 严格五层：Controller 只收参/返回，不写业务、不查库。
 3. Controller 禁 try-catch；错误用 `throwBusinessException()`，由全局处理器转失败响应。
-4. Service 不碰 `Model::`，全部经 Repository；Repository 不做业务判断。
+4. Service 不做 `Model::` 静态读写（类型提示 `use` 允许），全部经 Repository；Repository 不做业务判断。
 5. 禁止 `return $model` / `return $collection`，必须过 Resource。
-6. 响应只调 `success()` / `return_data()`，不手拼结构；Resource 必须 `->toArray($request)` 再传（`success()` 不接受 JsonResource）。
+6. 响应只调 `success()` / `return_data()`，不手拼响应外壳（`code/msg/data`）；Resource 必须 `->toArray($request)` 再传（`success()` 不接受 JsonResource）。
 7. 枚举返回原始值，不返回 label；接口/后台都不硬编码中文映射数组。
 8. 错误码常量（`NO_LOGIN` 等）在 `app/helpers.php`，新增前先 grep 是否已存在。
-9. 分页只用 `format_paginated_datas()`，不自己拼 total/datas；请求参数固定 `page` / `pagesize`。
-10. Swagger 每个方法都写；参数和返回字段都带 `description`，枚举字段列全「值=含义」；无注解的方法视为废弃，不要参照。
+9. 分页由 Controller 手动组装 `total/count/perPage/currentPage/lastPage/firstItem/lastItem/datas`（详见 `.ai/开发速查表.md` §六）；请求参数固定 `page` / `pagesize`，禁止 `per_page`。
+10. Swagger 必须完整无低级错误：使用 `OpenApi\Attributes` PHP 8 属性（支持多行 `#[ \n OA\...]`）；必含非空 `tags`/`summary`/`description`/`requestBody`/`responses`，枚举列全「值=含义」，`OA\Server` 不带 `/api`，改完必跑 `php artisan l5-swagger:generate` 并核查；无注解的方法视为废弃。
 
 ## 越权与限流 2 条
 
 - 私有数据（表里有 `user_id`）查询必须带 `user_id` 条件，禁止只按 id 查。
-- 写入类接口加 `throttle`；富文本输出做净化。
+- 新写入/发码/登录类接口建议按需加 `throttle`（上线前确认阈值；当前仓库既有路由尚未统一启用）；富文本输出做净化。

@@ -8,6 +8,6 @@
 | 后台管理 | [agent-admin.md](agent-admin.md) | `app/Admin/`：Grid/Form/Show + 字段组件 + 国际化 |
 | 数据库 | [agent-database.md](agent-database.md) | `database/`、`app/Models/`：迁移、Seeder、Model |
 | 三方对接 | [agent-thirdparty.md](agent-thirdparty.md) | `app/Integrations/`：短信、支付、OAuth 等 |
-| 兜底 | [agent-default.md](agent-default.md) | 配置、Artisan 命令、Composer、前端资源、其他 |
+| 兜底 | [../开发速查表.md](../开发速查表.md) | 配置、Artisan 命令、Composer、前端资源、常用 Helper |
 
 派发时机、波次顺序、同波文件冲突约束 → 见 `AGENTS.md` 规则 3。

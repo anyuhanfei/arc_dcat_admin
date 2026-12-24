@@ -4,7 +4,7 @@ description: 会话压缩为交接文档，存 tmp/，供下一个 Agent 继续
 ---
 # handoff
 
-把当前会话压成交接文档，存 `tmp/handoff_YYYYMMDD.md`（规则 2）。
+把当前会话压成交接文档，存 `tmp/handoff_YYYYMMDD.md`。
 
 - 已在其他产物（PRD、计划、提交、diff）里的内容只给路径或链接，不重复抄。
 - 隐去密钥、密码、身份信息。
@@ -28,5 +28,5 @@ description: 会话压缩为交接文档，存 tmp/，供下一个 Agent 继续
 下一个会话从哪继续。
 
 ## suggested skills
-建议调用的技能（如 verification-before-completion、systematic-debugging）。
+建议调用的技能（如 verification-before-completion、api-console）。
 ````

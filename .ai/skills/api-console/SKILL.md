@@ -38,10 +38,10 @@ App 预览台是 Vue 3 + Vant 4 的 H5 工程（`resources/dev-console`），构
 
 ## 冒烟
 
-- 脚本放 `tmp/app_smoke_*.cjs`（项目 `package.json` 是 module，必须 `.cjs`）；参考 `tmp/smoke_dev_console_20261222.cjs`。
-- 运行：`NODE_PATH="$HOME/.npm/_npx/e41f203b7505f1fb/node_modules" node tmp/app_smoke_20261222.cjs`
+- 脚本放 `tmp/app_smoke_*.cjs`（项目 `package.json` 是 module，必须 `.cjs`）；可参考 `tmp/` 下现有 `smoke_*.cjs` 或按 `data-test` + `window.__events` 新建。
+- 运行：通过本机已安装的 Playwright（如 `NODE_PATH="<playwright node_modules 路径>" node tmp/app_smoke_*.cjs` 或 `npx playwright`）执行，勿在文档中写死本机 npx 缓存哈希路径。
 - 断言来源：`data-test` 节点文本 + `window.__events`，不靠截图判断；空数据页面用 `page.route` mock 接口响应，验证列表 → 详情渲染。
-- 本地没有测试账号时用 tinker 建（`User::updateOrCreate`，`id` 非自增必须给），测完删除。
+- 本地没有测试账号时用 tinker 建（`User::updateOrCreate`，`id` 非自增必须显式传入），测完删除。
 - 改接口后先 `php artisan l5-swagger:generate`。
 
 ## 新项目默认带预览台

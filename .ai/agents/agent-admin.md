@@ -110,7 +110,7 @@ class {动作名} extends RowAction   // 批量用 BatchAction
 3. 枚举展示与选项一律取语言文件，列表不得直接显示原始数字。
 4. 枚举值定义在 `app/Enums/`（`agent-database.md` 管），后台只负责取文案。
 5. 禁止 `DB::` 直接查询，数据操作走 Repository/Model。
-6. Model 复用 `app/Models/`，不为后台单建 Model。
+6. Model 复用 `app/Models/`，不为后台单建 Model（框架自带 `app/Admin/Models/` 的 `Menu`/`Permission`/`Role` 除外）。
 7. 路由写 `app/Admin/routes.php`，不写 `routes/web.php`。
 8. 新模块建好后，提示用户到后台「菜单管理」添加菜单。
 9. 表结构缺字段/Model 时，先按 `agent-database.md` 建迁移与 Model，再回来写后台。
