@@ -6,7 +6,8 @@
 
 | 场景 | 路径 |
 |---|---|
-| 新建表 | `database/migrations/{时间戳}_create_{表名}_table.php` |
+| 现有表结构 | `database/schema/mysql-schema.sql`（历史迁移已合并，查表也可走 Boost `database-schema`） |
+| 新建表 | `database/migrations/{时间戳}_create_{表名}_table.php`（按需创建） |
 | 改表 | `database/migrations/{时间戳}_alter_{表名}_table.php` |
 | 填充 | `database/seeders/{表名PascalCase}Seeder.php`（建好后在 `DatabaseSeeder` 里 `$this->call()`） |
 | Model | `app/Models/{模块}/{模型名}.php`（表变更必须同步） |
@@ -128,7 +129,7 @@ class SysArticles extends Model
 3. 改表必须 `Schema::hasColumn` 幂等保护，`down()` 可回滚。
 4. 表结构变了，同一次任务里必须同步更新 Model。
 5. Seeder 用 Model 写入，不写裸 SQL；建完在 `DatabaseSeeder` 注册。
-6. Model 必须有 `$fillable` 和 `casts()`（Laravel 13 规范，不新增 `protected $casts`），禁止裸 Model、禁止 `unguarded()`。
+6. Model 必须声明可填充字段与 `casts()`（Laravel 13 规范：`protected $fillable` 或 `#[Fillable]` 属性均可；不新增 `protected $casts`），禁止裸 Model、禁止 `unguarded()`。
 7. 状态/类型字段必须配 `app/Enums/` 的 enum 类，Model `casts()` 声明。
 8. 有状态流转的模块，流转规则放 Model 方法或 `app/Actions/`，前后台共用，不在 Controller 各写一套。
-9. **`User` 主键非自增**（`app/Models/User.php`：`public $incrementing = false;`），Seeder/测试造用户数据时必须显式传入 `id`。
+9. **`User` / `Users` 主键非自增**（`app/Models/User.php`、`app/Models/User/Users.php`：`public $incrementing = false;`），Seeder/测试造用户数据时必须显式传入 `id`。

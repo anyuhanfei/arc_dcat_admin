@@ -112,7 +112,8 @@ php artisan admin:install
 ├── config/
 │   └── admin.php                     # Dcat-Admin 配置（已定制）
 ├── database/
-│   ├── migrations/                   # 数据库迁移
+│   ├── schema/mysql-schema.sql       # 现有表结构基线（模板已合并历史迁移）
+│   ├── migrations/                   # 新增数据库迁移（按需创建）
 │   └── seeders/                      # 数据填充
 ├── resources/
 │   └── lang/{locale}/{模块}.php      # 国际化语言文件（zh_CN / en 双语同步）
@@ -285,7 +286,7 @@ Accept: application/json
 1. 生成 JSON 文件：`php artisan l5-swagger:generate`
 2. 访问文档：`http://your-domain/docs`
 
-API 方法需使用 Swagger 注解（`@OA\Post` / `@OA\Response` 等 OpenApi 注解）标注，详见 `.ai/agents/agent-api.md`。
+API 方法需使用 Swagger 注解（PHP 8 属性 `#[OA\Post]` / `#[OA\Response]` 等 `OpenApi\Attributes` 写法）标注，详见 `.ai/agents/agent-api.md`。
 
 ---
 
