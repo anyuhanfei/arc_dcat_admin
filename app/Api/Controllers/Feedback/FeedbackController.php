@@ -9,9 +9,10 @@ use App\Api\Resources\Feedback\FeedbackDetailResource;
 use App\Api\Resources\Feedback\FeedbackResource;
 use App\Api\Services\Feedback\FeedbackService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class FeedbackController extends \Illuminate\Routing\Controller
+class FeedbackController extends Controller
 {
     public function __construct(
         protected FeedbackService $service,
@@ -94,7 +95,7 @@ class FeedbackController extends \Illuminate\Routing\Controller
                                     new OA\Property(property: 'lastPage', type: 'integer', description: '最后一页页码', example: 1),
                                     new OA\Property(property: 'firstItem', type: 'integer', description: '当前页第一条序号', example: 1),
                                     new OA\Property(property: 'lastItem', type: 'integer', description: '当前页最后一条序号', example: 10),
-                                    new OA\Property(property: 'datas', type: 'array', items: new OA\Items(
+                                    new OA\Property(property: 'datas', type: 'array', description: '当前页反馈列表', items: new OA\Items(
                                         properties: [
                                             new OA\Property(property: 'id', description: '反馈ID', type: 'integer', example: 1),
                                             new OA\Property(property: 'title', type: 'string', description: '反馈标题', example: '功能异常反馈'),
@@ -119,14 +120,14 @@ class FeedbackController extends \Illuminate\Routing\Controller
         $paginator = $this->service->list($userId, $request->integer('page', 1), $request->integer('pagesize', 10));
 
         $data = [
-            'total'       => $paginator->total(),
-            'count'       => $paginator->count(),
-            'perPage'     => $paginator->perPage(),
+            'total' => $paginator->total(),
+            'count' => $paginator->count(),
+            'perPage' => $paginator->perPage(),
             'currentPage' => $paginator->currentPage(),
-            'lastPage'    => $paginator->lastPage(),
-            'firstItem'   => $paginator->firstItem(),
-            'lastItem'    => $paginator->lastItem(),
-            'datas'       => FeedbackResource::collection($paginator->getCollection())->toArray($request),
+            'lastPage' => $paginator->lastPage(),
+            'firstItem' => $paginator->firstItem(),
+            'lastItem' => $paginator->lastItem(),
+            'datas' => FeedbackResource::collection($paginator->getCollection())->toArray($request),
         ];
 
         return success('success', $data);

@@ -7,9 +7,10 @@ use App\Api\Requests\User\PasswordEmailUpdateRequest;
 use App\Api\Requests\User\PasswordEmailVerifyRequest;
 use App\Api\Services\User\PasswordEmailService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class PasswordEmailController extends \Illuminate\Routing\Controller
+class PasswordEmailController extends Controller
 {
     public function __construct(
         protected PasswordEmailService $service,
@@ -81,7 +82,7 @@ class PasswordEmailController extends \Illuminate\Routing\Controller
                             new OA\Property(property: 'msg', type: 'string', example: '验证成功'),
                             new OA\Property(property: 'data', type: 'object',
                                 properties: [
-                                    new OA\Property(property: 'verify_token', type: 'string', example: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
+                                    new OA\Property(property: 'verify_token', type: 'string', description: '第一步签发的临时验证标识，用于后续修改步骤', example: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
                                 ]
                             ),
                         ]

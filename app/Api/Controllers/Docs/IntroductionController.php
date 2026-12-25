@@ -12,6 +12,7 @@ class IntroductionController extends Controller
         OA\Get(
             path: '/api/docs/introduction',
             summary: 'API 对接须知',
+            description: '返回统一响应格式、鉴权方式、错误标识与分页结构等对接约定。',
             tags: ['公共接口'],
             responses: [
                 new OA\Response(
@@ -23,7 +24,7 @@ class IntroductionController extends Controller
                             new OA\Property(property: 'msg', type: 'string', example: 'success'),
                             new OA\Property(property: 'data', type: 'object',
                                 properties: [
-                                    new OA\Property(property: 'response_format', type: 'object',
+                                    new OA\Property(property: 'response_format', type: 'object', description: '统一响应格式说明',
                                         properties: [
                                             new OA\Property(property: 'common', type: 'string', example: 'HTTP 状态码恒为 200，业务结果看 code 字段：1=成功，0=业务错误'),
                                             new OA\Property(property: 'success', type: 'object',
@@ -44,7 +45,7 @@ class IntroductionController extends Controller
                                             ),
                                         ]
                                     ),
-                                    new OA\Property(property: 'auth', type: 'object',
+                                    new OA\Property(property: 'auth', type: 'object', description: '鉴权方式与 Token 规范',
                                         properties: [
                                             new OA\Property(property: 'type', type: 'string', example: 'Bearer Token（Laravel Sanctum）'),
                                             new OA\Property(property: 'header', type: 'string', example: 'Authorization: Bearer {token}'),
@@ -57,7 +58,7 @@ class IntroductionController extends Controller
                                             new OA\Property(property: 'request_example', type: 'string', example: 'Headers: { "Authorization": "Bearer {data.token 原样}", "Accept": "application/json" }'),
                                         ]
                                     ),
-                                    new OA\Property(property: 'error_flags', type: 'object',
+                                    new OA\Property(property: 'error_flags', type: 'object', description: '特殊业务错误标识字典',
                                         properties: [
                                             new OA\Property(property: 'no_login', type: 'string', example: '未登录或登录已过期'),
                                             new OA\Property(property: 'no_bind_wx', type: 'string', example: '当前账号未绑定微信'),
@@ -65,7 +66,7 @@ class IntroductionController extends Controller
                                             new OA\Property(property: 'no_bind_phone', type: 'string', example: '当前账号未绑定手机号'),
                                         ]
                                     ),
-                                    new OA\Property(property: 'pagination', type: 'object',
+                                    new OA\Property(property: 'pagination', type: 'object', description: '分页请求与响应结构说明',
                                         properties: [
                                             new OA\Property(property: 'description', type: 'string', example: '分页列表接口的 data 字段统一结构'),
                                             new OA\Property(property: 'fields', type: 'object',

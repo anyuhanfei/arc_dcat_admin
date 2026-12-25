@@ -8,9 +8,10 @@ use App\Api\Resources\Sys\FaqCategoriesResource;
 use App\Api\Resources\Sys\FaqQuestionsResource;
 use App\Api\Services\Sys\FaqService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class FaqController extends \Illuminate\Routing\Controller
+class FaqController extends Controller
 {
     public function __construct(
         protected FaqService $service,
@@ -83,7 +84,7 @@ class FaqController extends \Illuminate\Routing\Controller
                                     new OA\Property(property: 'lastPage', type: 'integer', description: '最后一页页码', example: 1),
                                     new OA\Property(property: 'firstItem', type: 'integer', description: '当前页第一条序号', example: 1),
                                     new OA\Property(property: 'lastItem', type: 'integer', description: '当前页最后一条序号', example: 10),
-                                    new OA\Property(property: 'datas', type: 'array', items: new OA\Items(
+                                    new OA\Property(property: 'datas', type: 'array', description: '当前页常见问题列表', items: new OA\Items(
                                         properties: [
                                             new OA\Property(property: 'id', description: 'FAQ条目ID', type: 'integer', example: 1),
                                             new OA\Property(property: 'category_id', type: 'integer', description: '所属分类ID', example: 1),
@@ -109,14 +110,14 @@ class FaqController extends \Illuminate\Routing\Controller
         );
 
         $data = [
-            'total'       => $paginator->total(),
-            'count'       => $paginator->count(),
-            'perPage'     => $paginator->perPage(),
+            'total' => $paginator->total(),
+            'count' => $paginator->count(),
+            'perPage' => $paginator->perPage(),
             'currentPage' => $paginator->currentPage(),
-            'lastPage'    => $paginator->lastPage(),
-            'firstItem'   => $paginator->firstItem(),
-            'lastItem'    => $paginator->lastItem(),
-            'datas'       => FaqQuestionsResource::collection($paginator->getCollection())->toArray($request),
+            'lastPage' => $paginator->lastPage(),
+            'firstItem' => $paginator->firstItem(),
+            'lastItem' => $paginator->lastItem(),
+            'datas' => FaqQuestionsResource::collection($paginator->getCollection())->toArray($request),
         ];
 
         return success('success', $data);

@@ -9,9 +9,10 @@ use App\Api\Resources\Sys\ArticleCategoriesResource;
 use App\Api\Resources\Sys\ArticlesResource;
 use App\Api\Services\Sys\ArticlesService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class ArticlesController extends \Illuminate\Routing\Controller
+class ArticlesController extends Controller
 {
     public function __construct(
         protected ArticlesService $service,
@@ -85,7 +86,7 @@ class ArticlesController extends \Illuminate\Routing\Controller
                                     new OA\Property(property: 'lastPage', type: 'integer', description: '最后一页页码', example: 1),
                                     new OA\Property(property: 'firstItem', type: 'integer', description: '当前页第一条序号', example: 1),
                                     new OA\Property(property: 'lastItem', type: 'integer', description: '当前页最后一条序号', example: 10),
-                                    new OA\Property(property: 'datas', type: 'array', items: new OA\Items(
+                                    new OA\Property(property: 'datas', type: 'array', description: '当前页文章列表', items: new OA\Items(
                                         properties: [
                                             new OA\Property(property: 'id', description: '文章ID', type: 'integer', example: 1),
                                             new OA\Property(property: 'category_id', type: 'integer', description: '所属分类ID', example: 1),
@@ -113,14 +114,14 @@ class ArticlesController extends \Illuminate\Routing\Controller
         );
 
         $data = [
-            'total'       => $paginator->total(),
-            'count'       => $paginator->count(),
-            'perPage'     => $paginator->perPage(),
+            'total' => $paginator->total(),
+            'count' => $paginator->count(),
+            'perPage' => $paginator->perPage(),
             'currentPage' => $paginator->currentPage(),
-            'lastPage'    => $paginator->lastPage(),
-            'firstItem'   => $paginator->firstItem(),
-            'lastItem'    => $paginator->lastItem(),
-            'datas'       => ArticlesResource::collection($paginator->getCollection())->toArray($request),
+            'lastPage' => $paginator->lastPage(),
+            'firstItem' => $paginator->firstItem(),
+            'lastItem' => $paginator->lastItem(),
+            'datas' => ArticlesResource::collection($paginator->getCollection())->toArray($request),
         ];
 
         return success('success', $data);

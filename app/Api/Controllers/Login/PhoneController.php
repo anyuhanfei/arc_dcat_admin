@@ -3,12 +3,13 @@
 namespace App\Api\Controllers\Login;
 
 use App\Api\Requests\Login\PhoneLoginRequest;
-use App\Api\Services\Login\PhoneService;
 use App\Api\Resources\Login\LoginResource;
+use App\Api\Services\Login\PhoneService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class PhoneController extends \Illuminate\Routing\Controller
+class PhoneController extends Controller
 {
     public function __construct(
         protected PhoneService $service,
@@ -39,8 +40,8 @@ class PhoneController extends \Illuminate\Routing\Controller
                             new OA\Property(property: 'msg', type: 'string', example: '登录成功'),
                             new OA\Property(property: 'data', type: 'object',
                                 properties: [
-                                    new OA\Property(property: 'token', type: 'string', example: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
-                                    new OA\Property(property: 'user', type: 'object',
+                                    new OA\Property(property: 'token', type: 'string', description: '登录凭证，直接作为 Authorization: Bearer {data.token} 使用', example: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
+                                    new OA\Property(property: 'user', type: 'object', description: '用户信息，字段同 /api/user/info',
                                         properties: [
                                             new OA\Property(property: 'id', description: '用户ID', type: 'integer', example: 1),
                                             new OA\Property(property: 'account', type: 'string', description: '用户账号（字母数字下划线；微信/Apple 登录为 wx_xxx/apple_xxx）', example: '13900000001'),
