@@ -39,7 +39,7 @@ class AliyunSms
 
 ## 硬性 6 条
 
-1. 只用 Laravel `Http::`，不裸用 Guzzle；每次外呼必须 `->timeout()`，幂等接口加 `->retry(2, 100)`。
+1. 只用 Laravel `Http::`，不裸用 Guzzle；每次外呼必须 `->timeout()`；幂等只读接口加 `->retry(2, 100)`（发短信、一次性 OAuth `code` 换 token 等非幂等请求禁止重试）。
 2. 密钥/端点走 `config('services.xxx')` ← `env()`，代码里不出现密钥、token。
 3. 封装层只做「拼参 → 签名 → 请求 → 解析」，返回数组；不写业务、不包 HTTP 响应格式。
 4. 异常统一 `throwBusinessException()` 或自定义异常抛出，由调用方处理。
