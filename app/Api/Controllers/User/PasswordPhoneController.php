@@ -7,9 +7,10 @@ use App\Api\Requests\User\PasswordPhoneUpdateRequest;
 use App\Api\Requests\User\PasswordPhoneVerifyRequest;
 use App\Api\Services\User\PasswordPhoneService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class PasswordPhoneController extends \Illuminate\Routing\Controller
+class PasswordPhoneController extends Controller
 {
     public function __construct(
         protected PasswordPhoneService $service,
@@ -81,7 +82,7 @@ class PasswordPhoneController extends \Illuminate\Routing\Controller
                             new OA\Property(property: 'msg', type: 'string', example: '验证成功'),
                             new OA\Property(property: 'data', type: 'object',
                                 properties: [
-                                    new OA\Property(property: 'verify_token', type: 'string', example: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
+                                    new OA\Property(property: 'verify_token', type: 'string', description: '第一步签发的临时验证标识，用于后续修改步骤', example: 'xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx'),
                                 ]
                             ),
                         ]

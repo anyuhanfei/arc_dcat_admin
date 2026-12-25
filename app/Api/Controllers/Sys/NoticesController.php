@@ -8,9 +8,10 @@ use App\Api\Resources\Sys\NoticesResource;
 use App\Api\Services\Sys\NoticesService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 use OpenApi\Attributes as OA;
 
-class NoticesController extends \Illuminate\Routing\Controller
+class NoticesController extends Controller
 {
     public function __construct(
         protected NoticesService $service,
@@ -48,7 +49,7 @@ class NoticesController extends \Illuminate\Routing\Controller
                                     new OA\Property(property: 'lastPage', type: 'integer', description: '最后一页页码', example: 1),
                                     new OA\Property(property: 'firstItem', type: 'integer', description: '当前页第一条序号', example: 1),
                                     new OA\Property(property: 'lastItem', type: 'integer', description: '当前页最后一条序号', example: 10),
-                                    new OA\Property(property: 'datas', type: 'array', items: new OA\Items(
+                                    new OA\Property(property: 'datas', type: 'array', description: '当前页公告列表', items: new OA\Items(
                                         properties: [
                                             new OA\Property(property: 'id', description: '公告ID', type: 'integer', example: 1),
                                             new OA\Property(property: 'title', type: 'string', description: '公告标题', example: '公告标题'),
@@ -70,14 +71,14 @@ class NoticesController extends \Illuminate\Routing\Controller
         $paginator = $this->service->index($request->integer('pagesize', 15));
 
         $data = [
-            'total'       => $paginator->total(),
-            'count'       => $paginator->count(),
-            'perPage'     => $paginator->perPage(),
+            'total' => $paginator->total(),
+            'count' => $paginator->count(),
+            'perPage' => $paginator->perPage(),
             'currentPage' => $paginator->currentPage(),
-            'lastPage'    => $paginator->lastPage(),
-            'firstItem'   => $paginator->firstItem(),
-            'lastItem'    => $paginator->lastItem(),
-            'datas'       => NoticesResource::collection($paginator->getCollection())->toArray($request),
+            'lastPage' => $paginator->lastPage(),
+            'firstItem' => $paginator->firstItem(),
+            'lastItem' => $paginator->lastItem(),
+            'datas' => NoticesResource::collection($paginator->getCollection())->toArray($request),
         ];
 
         return success('success', $data);
