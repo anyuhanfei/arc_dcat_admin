@@ -46,7 +46,7 @@ class AppleLogin
     /**
      * 验证 Apple identityToken 并返回用户信息
      *
-     * @param string $identityToken iOS 端 ASAuthorizationAppleIDProvider / Web 端 Apple JS 登录返回的身份令牌
+     * @param  string  $identityToken  iOS 端 ASAuthorizationAppleIDProvider / Web 端 Apple JS 登录返回的身份令牌
      * @return array ['success' => bool, 'data' => ['openid' => string, 'email' => ?string, 'is_private_email' => bool, 'email_verified' => bool]]
      */
     public function oauth(string $identityToken): array
@@ -67,7 +67,7 @@ class AppleLogin
         $keys = Cache::get(self::JWKS_CACHE_KEY);
         if ($keys === null) {
             try {
-                $response = Http::timeout(5)->get(self::JWKS_URL);
+                $response = Http::timeout(5)->retry(2, 100)->get(self::JWKS_URL);
                 if ($response->failed()) {
                     throw new \RuntimeException('Apple JWKS 请求失败');
                 }
@@ -90,7 +90,7 @@ class AppleLogin
             throwBusinessException('Apple 登录验证失败');
         }
 
-        $certPem = "-----BEGIN CERTIFICATE-----\n" . chunk_split($keyData['x5c'][0], 64, "\n") . "-----END CERTIFICATE-----\n";
+        $certPem = "-----BEGIN CERTIFICATE-----\n".chunk_split($keyData['x5c'][0], 64, "\n")."-----END CERTIFICATE-----\n";
         $publicKey = openssl_pkey_get_public($certPem);
         if ($publicKey === false) {
             throwBusinessException('Apple 登录验证失败');
@@ -113,10 +113,10 @@ class AppleLogin
         return [
             'success' => true,
             'data' => [
-                'openid'            => $payload->sub ?? '',
-                'email'             => $payload->email ?? null,
-                'is_private_email'  => (bool) ($payload->is_private_email ?? false),
-                'email_verified'    => (bool) ($payload->email_verified ?? false),
+                'openid' => $payload->sub ?? '',
+                'email' => $payload->email ?? null,
+                'is_private_email' => (bool) ($payload->is_private_email ?? false),
+                'email_verified' => (bool) ($payload->email_verified ?? false),
             ],
         ];
     }
